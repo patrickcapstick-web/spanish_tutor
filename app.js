@@ -1026,7 +1026,7 @@ function vCourse() {
     const cs = CARDS.filter((c) => c.u === ui);
     const seen = cs.filter((c) => S.cards[c.id]).length;
     h += `<details${ui === 0 ? ' open' : ''}><summary><span>Unit ${ui + 1} · <span lang="${esc(C.lang)}">${esc(u.title)}</span> <span class="muted" style="font-weight:400">${esc(u.en || '')}</span></span><small>${seen} / ${cs.length} started</small></summary><div class="dbody">`
-      + `<div class="row"><button class="btn ghost" data-act="dlg" data-u="${ui}">${PLAY} Play the dialogue</button></div><ol class="dlg">`
+      + `<div class="row"><button class="btn ghost" data-act="dlg" data-u="${ui}">${PLAY} Play the dialogue</button>${rpSpeakers(ui).length === 2 ? rpSpeakers(ui).map((sp) => `<button class="btn ghost" data-act="rp-start" data-u="${ui}" data-s="${esc(sp)}">Role-play as ${esc(sp)}</button>`).join('') : ''}</div><ol class="dlg">`
       + u.dialogue.map((l) => `<li><button class="play" data-act="say" data-t="${esc(l.target)}" aria-label="Play this line">${PLAY}</button><div><p class="who">${esc(l.speaker)}</p><p class="l-es" lang="${esc(C.lang)}">${esc(R(l.target))}</p>${romLine(l.rom, 'l-rom')}<p class="l-en">${esc(l.en)}</p></div></li>`).join('')
       + `</ol>${u.note ? `<p class="note">${noteHtml(u.note)}</p>` : ''}</div></details>`;
   });
@@ -1055,6 +1055,7 @@ function vGuide() {
 <h2>Your daily session</h2>
 <ol>
 <li><b>Start session</b> on the Today screen. It mixes reviews that are due with a few new items.</li>
+<li><b>Role-play</b> on the Course tab: take one speaker's part in a unit's dialogue and say your lines from memory while the app plays the other person. English stays hidden unless you ask for a hint.</li>
 <li><b>Sounds</b> (where a course has them) trains your ear on pairs of words that differ by one sound, such as pero and perro. Do it early: it is easier to say a sound once you can hear it.</li>
 <li><b>New line</b> cards: listen, then say the line. In Speaking mode the app checks it; if it doesn't match, listen again and have another go. Once it matches, the line plays twice more with a pause after each for you to repeat it, so you say every new line three times.</li>
 <li><b>Drill</b> cards: change a sentence (swap in a word, make it negative) or translate from English. Answer out loud before you check.</li>
@@ -1159,7 +1160,7 @@ function render() {
   let html;
   if (tab === 'guide') html = vGuide();
   else if (tab === 'pick' || !C) html = vPick();
-  else if (tab === 'course') html = vCourse();
+  else if (tab === 'course') html = rp ? vRoleplay() : vCourse();
   else if (tab === 'sounds') html = SETS().length ? vSounds() : vHome();
   else if (tab === 'talk') html = chatOn ? vTalk() : vHome();
   else html = !sess ? vHome() : sess.end ? vEnd() : vSession();
@@ -1182,7 +1183,7 @@ async function openCourse(id) {
       fetch(`/audio/${id}/manifest.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : { files: {} })).catch(() => ({ files: {} })),
     ]);
     stopRec(true); stopTalkRec(true); stopAll();
-    talk = null; talkUnit = null; talkAudio.clear(); snd = null;
+    talk = null; talkUnit = null; talkAudio.clear(); snd = null; rpStop(true); rp = null;
     buildCards(course);
     AUDIO = manifest && manifest.files ? manifest : { files: {} };
     S = loadState(id);
@@ -1199,6 +1200,176 @@ async function openCourse(id) {
     return;
   }
   render();
+}
+
+/* ---------- role-play: perform a unit's dialogue from memory ----------
+   You take one speaker's part; the app plays the other from the recorded audio. Your lines are
+   checked like dialogue cards, but rounds sit outside the review queue and change no schedules.
+   English is hidden: a hint shows it for one line at a time. Free to run apart from speech
+   checking of your own lines, which drills use too. */
+let rp = null; // { u, me, i, turn: 'them'|'me'|'done', phase, res, said, hint, typing, right, misses, err, tok, auto }
+let rpRec = null;
+let rpTimer = 0;
+const rpLines = () => U[rp.u].dialogue;
+const rpCard = (i = rp.i) => BY[`${U[rp.u].id}.d${i}`];
+const rpLive = (tok) => rp && rp.tok === tok && tab === 'course';
+function rpSpeakers(ui) { return [...new Set(U[ui].dialogue.map((l) => l.speaker))]; }
+function rpStart(ui, me) {
+  rpStop(true);
+  stopAll();
+  rp = { u: ui, me, i: 0, turn: null, phase: null, res: null, said: '', hint: false, typing: !speechOn(), right: 0, misses: [], err: '', tok: (rp ? rp.tok : 0) + 1, auto: false };
+  window.scrollTo(0, 0);
+  rpAdvance();
+}
+function rpAdvance() {
+  if (!rp) return;
+  const tok = rp.tok;
+  Object.assign(rp, { res: null, said: '', hint: false, phase: null, err: '' });
+  if (rp.i >= rpLines().length) { rp.turn = 'done'; stopAll(); render(); return; }
+  const line = rpLines()[rp.i];
+  if (line.speaker !== rp.me) {
+    rp.turn = 'them';
+    render();
+    say(line.target, () => { if (!rpLive(tok)) return; setTimeout(() => { if (rpLive(tok)) { rp.i++; rpAdvance(); } }, 400); });
+    return;
+  }
+  rp.turn = 'me';
+  render();
+  if (rp.auto && !rp.typing && speechOn()) rpRecStart(true);
+}
+function rpAnswer(text, spoken) {
+  if (!rp || rp.turn !== 'me' || rp.res) return;
+  const card = rpCard();
+  const r = spoken ? checkSpoken(card, text) : check(card, text);
+  rp.said = text;
+  rp.res = r === 'no' ? 'no' : 'ok';
+  if (rp.res === 'ok') rp.right++;
+  else rp.misses.push(rpLines()[rp.i].target);
+  render();
+  if (rp.res === 'no') say(rpLines()[rp.i].target);
+}
+function rpNext() { if (!rp || !rp.res) return; rp.i++; rpAdvance(); }
+function rpRetry() {
+  if (!rp || rp.res !== 'no') return;
+  rp.misses.pop();
+  Object.assign(rp, { res: null, said: '', err: '' });
+  render();
+}
+async function rpRecStart(auto = false) {
+  if (!rp || rp.turn !== 'me' || rp.res || rp.phase || starting) return;
+  const tok = rp.tok;
+  starting = true;
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch {
+    starting = false;
+    if (auto && rpLive(tok)) { rp.err = 'Tap the mic to answer.'; render(); return; }
+    micBlocked = true; if (rp) rp.typing = true; render(); return;
+  }
+  starting = false;
+  if (!rpLive(tok) || rp.phase || rp.res) { stream.getTracks().forEach((t) => t.stop()); return; }
+  stopAll();
+  rp.auto = true; // the mic works: open it by itself on later turns
+  const type = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm', 'audio/aac'].find((t) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
+  const chunks = [];
+  let r;
+  try { r = new MediaRecorder(stream, type ? { mimeType: type } : undefined); } catch {
+    stream.getTracks().forEach((t) => t.stop()); micBlocked = true; rp.typing = true; render(); return;
+  }
+  rpRec = r;
+  r.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+  r.onstop = () => {
+    stream.getTracks().forEach((t) => t.stop());
+    if (r.vad) r.vad.stop();
+    if (rpRec === r) rpRec = null;
+    if (r.discard || !rpLive(tok)) return;
+    if (r.vad && r.vad.ok && !r.vad.heard) { rp.phase = null; rp.err = 'Nothing was heard. Tap the mic and try again.'; render(); return; }
+    rpTranscribe(new Blob(chunks, { type: r.mimeType || type || 'audio/mp4' }), tok);
+  };
+  r.start();
+  Object.assign(rp, { phase: 'rec', err: '' });
+  r.vad = listen(stream, { wait: 8000, pauseMs: 1100, alive: () => rpLive(tok) && rpRec === r, stopFn: () => rpStop() });
+  render();
+  rpTimer = setTimeout(() => rpStop(), 15000);
+}
+function rpStop(discard) {
+  clearTimeout(rpTimer);
+  if (rpRec && rpRec.state !== 'inactive') { if (discard) rpRec.discard = true; rpRec.stop(); }
+  if (discard && rp && rp.phase === 'rec') rp.phase = null;
+}
+async function rpTranscribe(blob, tok) {
+  rp.phase = 'busy';
+  render();
+  try {
+    const r = await fetch(`/api/stt?lang=${encodeURIComponent(C.speechLanguage)}`, {
+      method: 'POST', headers: { 'Content-Type': blob.type || 'application/octet-stream', 'x-passcode': PASS }, body: blob,
+    });
+    if (!rpLive(tok)) return;
+    if (r.status === 401) { PASS = ''; store.set(PASS_KEY, null); needPass = true; throw new Error('passcode'); }
+    if (!r.ok) throw new Error(String(r.status));
+    const j = await r.json();
+    rp.phase = null;
+    if (!j.text) { rp.err = 'Nothing was heard. Tap the mic and try again.'; render(); return; }
+    rpAnswer(j.text, true);
+  } catch {
+    if (!rpLive(tok)) return;
+    rp.phase = null;
+    rp.err = 'Could not check that recording. Try again, or type your line.';
+    render();
+  }
+}
+function rpQuit() { rpStop(true); stopAll(); rp = null; render(); window.scrollTo(0, 0); }
+function vRoleplay() {
+  const u = U[rp.u];
+  const lines = rpLines();
+  const mine = lines.filter((l) => l.speaker === rp.me).length;
+  const other = rpSpeakers(rp.u).filter((s) => s !== rp.me).join(', ');
+  if (rp.turn === 'done') {
+    let h = `<section class="sheet"><p class="lbl">Role-play · Unit ${rp.u + 1}</p><h1>${rp.right} of ${mine} lines right</h1>`;
+    h += rp.misses.length
+      ? `<p class="muted">Lines to work on:</p><ul class="misses">${rp.misses.map((m) => `<li lang="${esc(C.lang)}">${esc(R(m))}</li>`).join('')}</ul>`
+      : `<p class="muted">You held up your side of the whole conversation.</p>`;
+    const swap = rpSpeakers(rp.u).find((s) => s !== rp.me);
+    return h + `<div class="row"><button class="btn" data-act="rp-start" data-u="${rp.u}" data-s="${esc(rp.me)}" data-primary>Again</button>`
+      + (swap ? `<button class="btn ghost" data-act="rp-start" data-u="${rp.u}" data-s="${esc(swap)}">Play ${esc(swap)} instead</button>` : '')
+      + '<button class="btn link" data-act="rp-quit">Back to course</button></div></section>';
+  }
+  const done = lines.slice(0, rp.i).filter((l) => l.speaker === rp.me).length;
+  let h = `<div class="bar"><i style="width:${Math.round((rp.i / lines.length) * 100)}%"></i></div>`
+    + `<div class="meta"><span>Role-play · Unit ${rp.u + 1} · You are ${esc(rp.me)}</span><span>${done} / ${mine}</span></div><section class="sheet">`;
+  // The conversation so far: what was said, in Spanish only.
+  h += '<ol class="rp-log">';
+  lines.slice(0, rp.i + 1).forEach((l, i) => {
+    const me = l.speaker === rp.me;
+    const current = i === rp.i;
+    if (me && current && rp.res !== 'ok') return; // your line joins the conversation once you get it right
+    h += `<li class="${me ? 'rp-me' : 'rp-them'}${current && !me ? ' rp-now' : ''}"><p class="who">${esc(l.speaker)}</p><p lang="${esc(C.lang)}">${esc(R(l.target))}</p></li>`;
+  });
+  h += '</ol>';
+  if (rp.turn === 'them') {
+    h += `<p class="muted center">${esc(other)} is speaking…</p>`;
+  } else if (rp.turn === 'me' && !rp.res) {
+    const l = lines[rp.i];
+    h += `<p class="how">Your turn. Say ${esc(rp.me)}’s line.</p>`
+      + (rp.hint ? `<p class="enq">${esc(l.en)}</p>` : '<div class="row" style="justify-content:center"><button class="btn link" data-act="rp-hint">Hint (English)</button></div>');
+    if (rp.typing || !speechOn()) {
+      const keys = C.keys || [];
+      h += `<form id="rf" autocomplete="off"><input type="text" id="rans" aria-label="Your line" autocapitalize="off" autocorrect="off" spellcheck="false" lang="${esc(C.lang)}">`
+        + (keys.length ? `<div class="keys">${keys.map((k) => `<button type="button" data-act="key" data-t="${esc(k)}">${esc(k)}</button>`).join('')}</div>` : '')
+        + `<div class="row"><button class="btn" type="submit">Check</button>${speechOn() ? '<button class="btn link" type="button" data-act="rp-speak">Speak instead</button>' : ''}</div></form>`;
+    } else {
+      h += micHtml(rp.phase, rp.err, 'Tap and speak', 'rp-mic');
+      if (!rp.phase) h += '<div class="row" style="justify-content:center"><button class="btn link" data-act="rp-type">Type instead</button></div>';
+    }
+  } else if (rp.res) {
+    const l = lines[rp.i];
+    const ok = rp.res === 'ok';
+    h += `<div class="answer"><p class="verdict ${ok ? 'v-ok' : 'v-no'}">${ok ? 'Right' : 'Not quite'}</p>`
+      + (rp.said ? `<p class="muted small">You said: <span lang="${esc(C.lang)}">${esc(rp.said)}</span></p>` : '')
+      + (ok ? '' : `<p class="muted small">${esc(rp.me)}’s line:</p><p class="l-es" lang="${esc(C.lang)}">${esc(R(l.target))}</p>`)
+      + `<div class="row"><button class="btn ghost" data-act="say" data-t="${esc(l.target)}">${PLAY} Hear the line</button></div></div>`
+      + `<div class="row">${ok ? '' : '<button class="btn ghost" data-act="rp-retry">Try again</button>'}<button class="btn wide" data-act="rp-next" data-primary>Next</button></div>`;
+  }
+  return h + '<div class="row" style="justify-content:center"><button class="btn link" data-act="rp-quit">End role-play</button></div></section>';
 }
 
 /* ---------- sounds: minimal-pair ear training ----------
@@ -1319,7 +1490,7 @@ function vSounds() {
 /* ---------- events ---------- */
 document.addEventListener('click', async (e) => {
   const tb = e.target.closest('[data-tab]');
-  if (tb) { tab = tb.dataset.tab; confirmReset = false; copied = false; if (sess && tab !== 'today') { stopRec(true); stopAll(); } if (talk && tab !== 'talk') { stopTalkRec(true); stopAll(); } if (snd && tab !== 'sounds') { stopAll(); snd = null; } render(); window.scrollTo(0, 0); return; }
+  if (tb) { tab = tb.dataset.tab; confirmReset = false; copied = false; if (sess && tab !== 'today') { stopRec(true); stopAll(); } if (talk && tab !== 'talk') { stopTalkRec(true); stopAll(); } if (snd && tab !== 'sounds') { stopAll(); snd = null; } if (rp && tab !== 'course') { rpStop(true); stopAll(); rp = null; } render(); window.scrollTo(0, 0); return; }
   const b = e.target.closest('[data-act]');
   if (!b) return;
   const a = b.dataset.act;
@@ -1333,6 +1504,14 @@ document.addEventListener('click', async (e) => {
   }
   else if (a === 'pause') togglePause();
   else if (a === 'snd-start') { unlockAudio(); sndStart(+b.dataset.s); }
+  else if (a === 'rp-start') { unlockAudio(); rpStart(+b.dataset.u, b.dataset.s); }
+  else if (a === 'rp-mic') { if (rp && rp.phase === 'rec') rpStop(); else rpRecStart(); }
+  else if (a === 'rp-hint') { if (rp) { rp.hint = true; render(); } }
+  else if (a === 'rp-type') { if (rp) { rp.typing = true; render(); const i = $('#rans'); if (i) i.focus(); } }
+  else if (a === 'rp-speak') { if (rp) { rp.typing = false; render(); } }
+  else if (a === 'rp-next') rpNext();
+  else if (a === 'rp-retry') rpRetry();
+  else if (a === 'rp-quit') rpQuit();
   else if (a === 'snd-play') sndPlay();
   else if (a === 'snd-pick') sndAnswer(b.dataset.side);
   else if (a === 'snd-next') sndNext();
@@ -1400,6 +1579,7 @@ document.addEventListener('submit', (e) => {
   e.preventDefault();
   if (e.target.id === 'pf') { const v = ($('#pass').value || '').trim(); if (v) savePasscode(v); return; }
   if (e.target.id === 'tf') { const v = ($('#tans').value || '').trim(); if (v && talk) addMine(v); return; }
+  if (e.target.id === 'rf') { const v = ($('#rans').value || '').trim(); if (v && rp) rpAnswer(v, false); return; }
   if (!sess || sess.end) return;
   const i = $('#ans');
   if (!i || !i.value.trim()) return;
@@ -1411,6 +1591,7 @@ document.addEventListener('submit', (e) => {
   auto();
 });
 document.addEventListener('keydown', (e) => {
+  if (tab === 'course' && rp && rp.res && (e.key === 'Enter' || e.key === ' ') && e.target.tagName !== 'INPUT') { e.preventDefault(); rpNext(); return; }
   if (tab === 'sounds' && snd && !snd.done) {
     const btns = [...document.querySelectorAll('[data-act="snd-pick"]')];
     if (!snd.pick && (e.key === '1' || e.key === '2')) { e.preventDefault(); const bt = btns[+e.key - 1]; if (bt) sndAnswer(bt.dataset.side); }

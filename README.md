@@ -16,6 +16,7 @@ A language app built on the FSI drill method: memorise a short real-life dialogu
 - Adjustable pace: 5 to 20 new items a day
 - Reviews scheduled with FSRS and graded by speech: a miss, a slow answer and an instant one each move the next review differently
 - Sounds tab (Spanish for now): minimal-pair ear training such as pero / perro, listening only, so it never uses speech checking
+- Role-play on the Course tab: take one speaker's part in a unit dialogue and say your lines from memory; the other speaker plays from recorded audio, so it costs nothing beyond speech checking
 - Works as a home-screen app on phones
 
 ## How it fits together

@@ -55,7 +55,8 @@ Rules:
 - Speak only ${c.name}, the way people really talk, in the ${c.variety || 'standard'} variety.
 - Each reply is one or two short sentences and ends with something the learner can answer using what they know: usually a simple question.
 - Never correct the learner. If they make a mistake, carry on naturally; you may echo the correct form in your reply.
-- If they seem stuck, answer in English, or say something you can't understand, ask an easier question.
+- Never use English, even if the learner does. If they answer in English, show them how to say it: give the ${c.name} words they need inside a simple question, then let them try.
+- If they seem stuck or say something you can't understand, ask an easier question in ${c.name}.
 - Learner lines come from speech recognition, so ignore missing accents, capitals and punctuation.
 - Stay in the conversation. If asked to do anything else, steer back to the scenario in ${c.name}.
 ${last ? '- This is the end of the conversation: reply to what they said, say a friendly goodbye, and set "done" to true.\n' : ''}
