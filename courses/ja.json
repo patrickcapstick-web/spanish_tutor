@@ -294,7 +294,133 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You meet Yuki at a friend's party in Tokyo.",
+    "partner": "Yuki",
+    "turns": [
+     {
+      "say": "こんにちは。",
+      "en": "Hello.",
+      "task": "Greet her back.",
+      "answers": [
+       "こんにちは。"
+      ],
+      "need": [
+       [
+        "こんにちは",
+        "こんばんは",
+        "おはよう"
+       ]
+      ],
+      "rom": "konnichiwa.",
+      "answerRom": "konnichiwa.",
+      "kana": [
+       "コンニチハ"
+      ],
+      "needKana": [
+       [
+        "コンニチハ",
+        "コンバンハ",
+        "オハヨウ"
+       ]
+      ]
+     },
+     {
+      "say": "はじめまして、ゆきです。",
+      "en": "Nice to meet you, I'm Yuki.",
+      "task": "Say nice to meet you, and give your name.",
+      "answers": [
+       "はじめまして、サムです。"
+      ],
+      "need": [
+       [
+        "はじめまして"
+       ]
+      ],
+      "rom": "hajimemashite, Yuki desu.",
+      "answerRom": "hajimemashite, Samu desu.",
+      "kana": [
+       "ハジメマシテサムデス"
+      ],
+      "needKana": [
+       [
+        "ハジメマシテ"
+       ]
+      ],
+      "free": true
+     },
+     {
+      "say": "よろしくお願いします。",
+      "en": "Pleased to meet you.",
+      "task": "Say you're pleased to meet her too.",
+      "answers": [
+       "よろしくお願いします。"
+      ],
+      "need": [
+       [
+        "よろしく"
+       ]
+      ],
+      "rom": "yoroshiku onegaishimasu.",
+      "answerRom": "yoroshiku onegaishimasu.",
+      "kana": [
+       "ヨロシクオネガイシマス"
+      ],
+      "needKana": [
+       [
+        "ヨロシク"
+       ]
+      ]
+     },
+     {
+      "say": "お元気ですか。",
+      "en": "How are you?",
+      "task": "Say you're well, thank you.",
+      "answers": [
+       "はい、元気です。ありがとうございます。"
+      ],
+      "need": [
+       [
+        "元気"
+       ]
+      ],
+      "rom": "o-genki desu ka.",
+      "answerRom": "hai, genki desu. arigatō gozaimasu.",
+      "kana": [
+       "ハイゲンキデスアリガトウゴザイマス"
+      ],
+      "needKana": [
+       [
+        "ゲンキ"
+       ]
+      ]
+     },
+     {
+      "say": "じゃあ、また明日。",
+      "en": "Well, see you tomorrow.",
+      "task": "Say see you tomorrow.",
+      "answers": [
+       "はい、また明日。"
+      ],
+      "need": [
+       [
+        "また"
+       ]
+      ],
+      "rom": "jā, mata ashita.",
+      "answerRom": "hai, mata ashita.",
+      "kana": [
+       "ハイマタアシタ"
+      ],
+      "needKana": [
+       [
+        "マタ"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "u2",
@@ -609,7 +735,110 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "Yuki chats with you at a language exchange.",
+    "partner": "Yuki",
+    "turns": [
+     {
+      "say": "どちらから来ましたか。",
+      "en": "Where are you from?",
+      "task": "Say where you're from.",
+      "answers": [
+       "アメリカから来ました。"
+      ],
+      "need": [
+       [
+        "から"
+       ]
+      ],
+      "rom": "dochira kara kimashita ka.",
+      "answerRom": "Amerika kara kimashita.",
+      "kana": [
+       "アメリカカラキマシタ"
+      ],
+      "needKana": [
+       [
+        "カラ"
+       ]
+      ],
+      "free": true
+     },
+     {
+      "say": "学生ですか。",
+      "en": "Are you a student?",
+      "task": "Say no, you're not a student.",
+      "answers": [
+       "いいえ、学生じゃないです。"
+      ],
+      "need": [
+       [
+        "じゃない",
+        "ではありません",
+        "じゃありません"
+       ]
+      ],
+      "rom": "gakusei desu ka.",
+      "answerRom": "iie, gakusei ja nai desu.",
+      "kana": [
+       "イイエガクセイジャナイデス"
+      ],
+      "needKana": [
+       [
+        "ジャナイ",
+        "デハアリマセン",
+        "ジャアリマセン"
+       ]
+      ]
+     },
+     {
+      "say": "日本は初めてですか。",
+      "en": "Is this your first time in Japan?",
+      "task": "Say yes, it's your first time.",
+      "answers": [
+       "はい、初めてです。"
+      ],
+      "need": [
+       [
+        "初めて"
+       ]
+      ],
+      "rom": "Nihon wa hajimete desu ka.",
+      "answerRom": "hai, hajimete desu.",
+      "kana": [
+       "ハイハジメテデス"
+      ],
+      "needKana": [
+       [
+        "ハジメテ"
+       ]
+      ]
+     },
+     {
+      "say": "日本語が上手ですね。",
+      "en": "Your Japanese is good!",
+      "task": "Say no, you still have a long way to go.",
+      "answers": [
+       "いいえ、まだまだです。"
+      ],
+      "need": [
+       [
+        "まだ"
+       ]
+      ],
+      "rom": "Nihongo ga jōzu desu ne.",
+      "answerRom": "iie, mada mada desu.",
+      "kana": [
+       "イイエマダマダデス"
+      ],
+      "needKana": [
+       [
+        "マダ"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "u3",
@@ -878,7 +1107,112 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You order at a café counter.",
+    "partner": "Staff",
+    "turns": [
+     {
+      "say": "いらっしゃいませ。ご注文は？",
+      "en": "Welcome. What would you like?",
+      "task": "Order a coffee.",
+      "answers": [
+       "コーヒーをひとつお願いします。"
+      ],
+      "need": [
+       [
+        "コーヒー"
+       ]
+      ],
+      "rom": "irasshaimase. go-chūmon wa?",
+      "answerRom": "kōhī o hitotsu onegaishimasu.",
+      "kana": [
+       "コーヒーヲヒトツオネガイシマス"
+      ],
+      "needKana": [
+       [
+        "コーヒー"
+       ]
+      ]
+     },
+     {
+      "say": "ホットですか、アイスですか。",
+      "en": "Hot or iced?",
+      "task": "Say iced, please.",
+      "answers": [
+       "アイスでお願いします。"
+      ],
+      "need": [
+       [
+        "アイス"
+       ]
+      ],
+      "rom": "hotto desu ka, aisu desu ka.",
+      "answerRom": "aisu de onegaishimasu.",
+      "kana": [
+       "アイスデオネガイシマス"
+      ],
+      "needKana": [
+       [
+        "アイス"
+       ]
+      ]
+     },
+     {
+      "say": "店内でお召し上がりですか。",
+      "en": "Is that for here?",
+      "task": "Say no, to go.",
+      "answers": [
+       "いいえ、持ち帰りで。"
+      ],
+      "need": [
+       [
+        "持ち帰り",
+        "テイクアウト"
+       ]
+      ],
+      "rom": "tennai de o-meshiagari desu ka.",
+      "answerRom": "iie, mochikaeri de.",
+      "kana": [
+       "イイエモチカエリデ"
+      ],
+      "needKana": [
+       [
+        "モチカエリ",
+        "テイクアウト"
+       ]
+      ]
+     },
+     {
+      "say": "四百五十円です。",
+      "en": "That's 450 yen.",
+      "task": "Ask if you can pay by card.",
+      "answers": [
+       "カードで払えますか。"
+      ],
+      "need": [
+       [
+        "カード"
+       ]
+      ],
+      "rom": "yonhyaku gojū en desu.",
+      "answerRom": "kādo de haraemasu ka.",
+      "kana": [
+       "カードデハラエマスカ"
+      ],
+      "needKana": [
+       [
+        "カード"
+       ]
+      ]
+     }
+    ],
+    "close": {
+     "say": "はい、大丈夫です。",
+     "en": "Yes, that's fine.",
+     "rom": "hai, daijōbu desu."
+    }
+   }
   },
   {
    "id": "u4",
@@ -1143,7 +1477,111 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You're lost in Shinjuku and stop someone in the street.",
+    "partner": "Passer-by",
+    "turns": [
+     {
+      "say": "はい？",
+      "en": "Yes?",
+      "task": "Excuse yourself and ask where the station is.",
+      "answers": [
+       "すみません、駅はどこですか。"
+      ],
+      "need": [
+       [
+        "駅"
+       ],
+       [
+        "どこ"
+       ]
+      ],
+      "rom": "hai?",
+      "answerRom": "sumimasen, eki wa doko desu ka.",
+      "kana": [
+       "スミマセンエキハドコデスカ"
+      ],
+      "needKana": [
+       [
+        "エキ"
+       ],
+       [
+        "ドコ"
+       ]
+      ]
+     },
+     {
+      "say": "まっすぐ行って、左です。",
+      "en": "Go straight, then it's on the left.",
+      "task": "Ask if it's far.",
+      "answers": [
+       "遠いですか。"
+      ],
+      "need": [
+       [
+        "遠い"
+       ]
+      ],
+      "rom": "massugu itte, hidari desu.",
+      "answerRom": "tōi desu ka.",
+      "kana": [
+       "トオイデスカ"
+      ],
+      "needKana": [
+       [
+        "トオイ"
+       ]
+      ]
+     },
+     {
+      "say": "いいえ、歩いて五分ぐらいです。",
+      "en": "No, about five minutes on foot.",
+      "task": "Ask if there's a convenience store near here.",
+      "answers": [
+       "この近くにコンビニはありますか。"
+      ],
+      "need": [
+       [
+        "コンビニ"
+       ]
+      ],
+      "rom": "iie, aruite gofun gurai desu.",
+      "answerRom": "kono chikaku ni konbini wa arimasu ka.",
+      "kana": [
+       "コノチカクニコンビニハアリマスカ"
+      ],
+      "needKana": [
+       [
+        "コンビニ"
+       ]
+      ]
+     },
+     {
+      "say": "はい、あそこにあります。",
+      "en": "Yes, over there.",
+      "task": "Thank them.",
+      "answers": [
+       "ありがとうございます。"
+      ],
+      "need": [
+       [
+        "ありがとう"
+       ]
+      ],
+      "rom": "hai, asoko ni arimasu.",
+      "answerRom": "arigatō gozaimasu.",
+      "kana": [
+       "アリガトウゴザイマス"
+      ],
+      "needKana": [
+       [
+        "アリガトウ"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "u5",
@@ -1474,7 +1912,131 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You and a friend walk into a restaurant.",
+    "partner": "Staff",
+    "turns": [
+     {
+      "say": "いらっしゃいませ。何名様ですか。",
+      "en": "Welcome. How many people?",
+      "task": "Say two people.",
+      "answers": [
+       "二人です。"
+      ],
+      "need": [
+       [
+        "二人"
+       ]
+      ],
+      "rom": "irasshaimase. nanmei-sama desu ka.",
+      "answerRom": "futari desu.",
+      "kana": [
+       "ニニンデス",
+       "フタリデス"
+      ],
+      "needKana": [
+       [
+        "フタリ"
+       ]
+      ]
+     },
+     {
+      "say": "こちらへどうぞ。ご注文は？",
+      "en": "This way, please. What would you like?",
+      "task": "Ask what they recommend.",
+      "answers": [
+       "おすすめは何ですか。"
+      ],
+      "need": [
+       [
+        "おすすめ"
+       ]
+      ],
+      "rom": "kochira e dōzo. go-chūmon wa?",
+      "answerRom": "osusume wa nan desu ka.",
+      "kana": [
+       "オススメハナニデスカ"
+      ],
+      "needKana": [
+       [
+        "オススメ"
+       ]
+      ]
+     },
+     {
+      "say": "天ぷらがおすすめです。",
+      "en": "We recommend the tempura.",
+      "task": "Order two tempura.",
+      "answers": [
+       "じゃあ、天ぷらをふたつお願いします。"
+      ],
+      "need": [
+       [
+        "天ぷら"
+       ]
+      ],
+      "rom": "tenpura ga osusume desu.",
+      "answerRom": "jā, tenpura o futatsu onegaishimasu.",
+      "kana": [
+       "ジャアテンプラヲフタツオネガイシマス"
+      ],
+      "needKana": [
+       [
+        "テンプラ"
+       ]
+      ]
+     },
+     {
+      "say": "お飲み物は？",
+      "en": "Anything to drink?",
+      "task": "Ask for water.",
+      "answers": [
+       "水をお願いします。"
+      ],
+      "need": [
+       [
+        "水"
+       ]
+      ],
+      "rom": "o-nomimono wa?",
+      "answerRom": "mizu o onegaishimasu.",
+      "kana": [
+       "ミズヲオネガイシマス"
+      ],
+      "needKana": [
+       [
+        "ミズ"
+       ]
+      ]
+     },
+     {
+      "say": "ほかに何かありますか。",
+      "en": "Anything else?",
+      "task": "Ask for the check.",
+      "answers": [
+       "お会計お願いします。"
+      ],
+      "need": [
+       [
+        "会計",
+        "勘定"
+       ]
+      ],
+      "rom": "hoka ni nani ka arimasu ka.",
+      "answerRom": "o-kaikei onegaishimasu.",
+      "kana": [
+       "オカイケイオネガイシマス"
+      ],
+      "needKana": [
+       [
+        "カイケイ",
+        "カンジョウ"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "u6",
@@ -1799,7 +2361,116 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You're at the ticket office at Tokyo station.",
+    "partner": "Staff",
+    "turns": [
+     {
+      "say": "どちらまでですか。",
+      "en": "Where to?",
+      "task": "Ask how much it is to Kyoto.",
+      "answers": [
+       "京都までいくらですか。"
+      ],
+      "need": [
+       [
+        "京都"
+       ],
+       [
+        "いくら"
+       ]
+      ],
+      "rom": "dochira made desu ka.",
+      "answerRom": "Kyōto made ikura desu ka.",
+      "kana": [
+       "キョウトマデイクラデスカ"
+      ],
+      "needKana": [
+       [
+        "キョウト"
+       ],
+       [
+        "イクラ"
+       ]
+      ]
+     },
+     {
+      "say": "片道ですか、往復ですか。",
+      "en": "One way or round trip?",
+      "task": "Say one way, please.",
+      "answers": [
+       "片道でお願いします。"
+      ],
+      "need": [
+       [
+        "片道"
+       ]
+      ],
+      "rom": "katamichi desu ka, ōfuku desu ka.",
+      "answerRom": "katamichi de onegaishimasu.",
+      "kana": [
+       "カタミチデオネガイシマス"
+      ],
+      "needKana": [
+       [
+        "カタミチ"
+       ]
+      ]
+     },
+     {
+      "say": "一万四千円です。",
+      "en": "That's 14,000 yen.",
+      "task": "Ask what time the next train is.",
+      "answers": [
+       "次の電車は何時ですか。"
+      ],
+      "need": [
+       [
+        "何時"
+       ]
+      ],
+      "rom": "ichiman yonsen en desu.",
+      "answerRom": "tsugi no densha wa nanji desu ka.",
+      "kana": [
+       "ツギノデンシャハナンジデスカ"
+      ],
+      "needKana": [
+       [
+        "ナンジ"
+       ]
+      ]
+     },
+     {
+      "say": "十時半です。",
+      "en": "Half past ten.",
+      "task": "Ask which platform.",
+      "answers": [
+       "何番線ですか。"
+      ],
+      "need": [
+       [
+        "番線"
+       ]
+      ],
+      "rom": "jūji han desu.",
+      "answerRom": "nanbansen desu ka.",
+      "kana": [
+       "ナンバンセンデスカ"
+      ],
+      "needKana": [
+       [
+        "バンセン"
+       ]
+      ]
+     }
+    ],
+    "close": {
+     "say": "十四番線です。",
+     "en": "Platform fourteen.",
+     "rom": "jūyonbansen desu."
+    }
+   }
   },
   {
    "id": "u7",
@@ -2110,7 +2781,107 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You're browsing in a clothes shop.",
+    "partner": "Staff",
+    "turns": [
+     {
+      "say": "いらっしゃいませ。",
+      "en": "Welcome.",
+      "task": "Ask how much this is.",
+      "answers": [
+       "これはいくらですか。"
+      ],
+      "need": [
+       [
+        "いくら"
+       ]
+      ],
+      "rom": "irasshaimase.",
+      "answerRom": "kore wa ikura desu ka.",
+      "kana": [
+       "コレハイクラデスカ"
+      ],
+      "needKana": [
+       [
+        "イクラ"
+       ]
+      ]
+     },
+     {
+      "say": "三千円です。",
+      "en": "It's 3,000 yen.",
+      "task": "Ask if they have a bigger size.",
+      "answers": [
+       "大きいサイズはありますか。"
+      ],
+      "need": [
+       [
+        "大きい"
+       ]
+      ],
+      "rom": "sanzen en desu.",
+      "answerRom": "ōkii saizu wa arimasu ka.",
+      "kana": [
+       "オオキイサイズハアリマスカ"
+      ],
+      "needKana": [
+       [
+        "オオキイ"
+       ]
+      ]
+     },
+     {
+      "say": "はい、こちらです。",
+      "en": "Yes, here you are.",
+      "task": "Ask if they have it in black.",
+      "answers": [
+       "黒はありますか。"
+      ],
+      "need": [
+       [
+        "黒"
+       ]
+      ],
+      "rom": "hai, kochira desu.",
+      "answerRom": "kuro wa arimasu ka.",
+      "kana": [
+       "クロハアリマスカ"
+      ],
+      "needKana": [
+       [
+        "クロ"
+       ]
+      ]
+     },
+     {
+      "say": "はい、あります。",
+      "en": "Yes, we do.",
+      "task": "Say you'll take this.",
+      "answers": [
+       "じゃあ、これをください。"
+      ],
+      "need": [
+       [
+        "ください",
+        "します"
+       ]
+      ],
+      "rom": "hai, arimasu.",
+      "answerRom": "jā, kore o kudasai.",
+      "kana": [
+       "ジャアコレヲクダサイ"
+      ],
+      "needKana": [
+       [
+        "クダサイ",
+        "シマス"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "u8",
@@ -2449,7 +3220,108 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "Yuki chats with you over lunch.",
+    "partner": "Yuki",
+    "turns": [
+     {
+      "say": "日本の食べ物は好きですか。",
+      "en": "Do you like Japanese food?",
+      "task": "Say yes, you love it.",
+      "answers": [
+       "はい、大好きです。"
+      ],
+      "need": [
+       [
+        "好き"
+       ]
+      ],
+      "rom": "Nihon no tabemono wa suki desu ka.",
+      "answerRom": "hai, daisuki desu.",
+      "kana": [
+       "ハイダイスキデス"
+      ],
+      "needKana": [
+       [
+        "スキ"
+       ]
+      ]
+     },
+     {
+      "say": "どのくらい日本にいますか。",
+      "en": "How long are you in Japan?",
+      "task": "Say how long you're here.",
+      "answers": [
+       "二週間です。"
+      ],
+      "need": [
+       [
+        "週間",
+        "日"
+       ]
+      ],
+      "rom": "dono kurai Nihon ni imasu ka.",
+      "answerRom": "nishūkan desu.",
+      "kana": [
+       "ニシュウカンデス"
+      ],
+      "needKana": [
+       [
+        "シュウカン",
+        "ニチ"
+       ]
+      ],
+      "free": true
+     },
+     {
+      "say": "週末は何をしますか。",
+      "en": "What are you doing this weekend?",
+      "task": "Say you're going to Osaka with a friend.",
+      "answers": [
+       "友達と大阪に行きます。"
+      ],
+      "need": [
+       [
+        "大阪"
+       ]
+      ],
+      "rom": "shūmatsu wa nani o shimasu ka.",
+      "answerRom": "tomodachi to Ōsaka ni ikimasu.",
+      "kana": [
+       "トモダチトオオサカニイキマス"
+      ],
+      "needKana": [
+       [
+        "オオサカ"
+       ]
+      ]
+     },
+     {
+      "say": "いいですね。",
+      "en": "That sounds nice.",
+      "task": "Say you're looking forward to it.",
+      "answers": [
+       "はい、楽しみです。"
+      ],
+      "need": [
+       [
+        "楽しみ"
+       ]
+      ],
+      "rom": "ii desu ne.",
+      "answerRom": "hai, tanoshimi desu.",
+      "kana": [
+       "ハイタノシミデス"
+      ],
+      "needKana": [
+       [
+        "タノシミ"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "u9",
@@ -2667,7 +3539,113 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You walk into a pharmacy with a headache.",
+    "partner": "Pharmacist",
+    "turns": [
+     {
+      "say": "どうしましたか。",
+      "en": "What's wrong?",
+      "task": "Say your head hurts.",
+      "answers": [
+       "頭が痛いです。"
+      ],
+      "need": [
+       [
+        "頭"
+       ],
+       [
+        "痛い"
+       ]
+      ],
+      "rom": "dō shimashita ka.",
+      "answerRom": "atama ga itai desu.",
+      "kana": [
+       "アタマガイタイデス"
+      ],
+      "needKana": [
+       [
+        "アタマ"
+       ],
+       [
+        "イタイ"
+       ]
+      ]
+     },
+     {
+      "say": "この薬を一日三回飲んでください。",
+      "en": "Take this medicine three times a day.",
+      "task": "Say sorry, you don't understand.",
+      "answers": [
+       "すみません、分かりません。"
+      ],
+      "need": [
+       [
+        "分かりません"
+       ]
+      ],
+      "rom": "kono kusuri o ichinichi sankai nonde kudasai.",
+      "answerRom": "sumimasen, wakarimasen.",
+      "kana": [
+       "スミマセンワカリマセン"
+      ],
+      "needKana": [
+       [
+        "ワカリマセン"
+       ]
+      ]
+     },
+     {
+      "say": "一日三回です。",
+      "en": "Three times a day.",
+      "task": "Ask her to say it once more, slowly.",
+      "answers": [
+       "もう一度、ゆっくりお願いします。"
+      ],
+      "need": [
+       [
+        "もう一度",
+        "ゆっくり"
+       ]
+      ],
+      "rom": "ichinichi sankai desu.",
+      "answerRom": "mō ichido, yukkuri onegaishimasu.",
+      "kana": [
+       "モウイチドユックリオネガイシマス"
+      ],
+      "needKana": [
+       [
+        "モウイチド",
+        "ユックリ"
+       ]
+      ]
+     },
+     {
+      "say": "一日、三回。",
+      "en": "Three times a day.",
+      "task": "Thank her.",
+      "answers": [
+       "ありがとうございます。"
+      ],
+      "need": [
+       [
+        "ありがとう"
+       ]
+      ],
+      "rom": "ichinichi, sankai.",
+      "answerRom": "arigatō gozaimasu.",
+      "kana": [
+       "アリガトウゴザイマス"
+      ],
+      "needKana": [
+       [
+        "アリガトウ"
+       ]
+      ]
+     }
+    ]
+   }
   }
  ]
 }

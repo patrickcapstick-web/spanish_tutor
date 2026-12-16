@@ -1,7 +1,7 @@
 // Shared helpers for course files: listing the sentences that need audio,
 // expanding variant tokens such as {p}, and checking a course for mistakes.
 
-// Every sentence the app can play: dialogue lines, drill prompts and model answers.
+// Every sentence the app can play: dialogue lines, drill prompts, model answers and roleplay lines.
 export function sentencesOf(course) {
   const out = [];
   for (const unit of course.units) {
@@ -11,6 +11,10 @@ export function sentencesOf(course) {
         if (item.base) out.push(item.base);
         out.push(item.answers[0]);
       }
+    }
+    if (unit.roleplay) {
+      for (const turn of unit.roleplay.turns || []) { out.push(turn.say); out.push(turn.answers[0]); }
+      if (unit.roleplay.close) out.push(unit.roleplay.close.say);
     }
   }
   return out;
@@ -67,6 +71,21 @@ export function validateCourse(c, file = 'course') {
         else need(it.base, `${iw} needs "base" (the sentence to change).`);
       });
     });
+    // Optional Apply step: a guided roleplay at the end of the unit.
+    if (u.roleplay) {
+      const r = u.roleplay;
+      need(r.scene, `${where}, roleplay needs a "scene" (one English sentence setting the scene).`);
+      need(Array.isArray(r.turns) && r.turns.length, `${where}, roleplay needs a list of "turns".`);
+      (r.turns || []).forEach((t, ti) => {
+        const tw = `${where}, roleplay turn ${ti + 1}`;
+        need(t.say && t.en, `${tw} needs "say" (what the other person says) and "en".`);
+        need(t.task, `${tw} needs "task" (what the learner should say, in English).`);
+        need(Array.isArray(t.answers) && t.answers.length && t.answers.every((a) => typeof a === 'string' && a), `${tw} needs a list of "answers".`);
+        need(!t.need || (Array.isArray(t.need) && t.need.every((g) => Array.isArray(g) && g.length && g.every((a) => typeof a === 'string' && a))),
+          `${tw}: "need" must be a list of lists of words, such as [["coffee"], ["please", "thanks"]].`);
+      });
+      if (r.close) need(r.close.say && r.close.en, `${where}, roleplay "close" needs "say" and "en".`);
+    }
   });
   return p;
 }

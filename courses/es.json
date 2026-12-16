@@ -203,7 +203,97 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You meet Ana at a friend's party in Madrid.",
+    "partner": "Ana",
+    "turns": [
+     {
+      "say": "¡Hola! Buenas noches.",
+      "en": "Hi! Good evening.",
+      "task": "Greet her back.",
+      "answers": [
+       "Hola, buenas noches."
+      ],
+      "need": [
+       [
+        "hola",
+        "buenas noches",
+        "buenas tardes",
+        "buenos días"
+       ]
+      ]
+     },
+     {
+      "say": "¿Cómo estás?",
+      "en": "How are you?",
+      "task": "Say you're very well, and ask how she is.",
+      "answers": [
+       "Muy bien, gracias. ¿Y tú?"
+      ],
+      "need": [
+       [
+        "bien"
+       ],
+       [
+        "y tú",
+        "cómo estás",
+        "y usted"
+       ]
+      ]
+     },
+     {
+      "say": "Bien también. ¿Cómo te llamas?",
+      "en": "I'm well too. What's your name?",
+      "task": "Tell her your name.",
+      "answers": [
+       "Me llamo Leo."
+      ],
+      "need": [
+       [
+        "me llamo",
+        "soy"
+       ]
+      ],
+      "free": true
+     },
+     {
+      "say": "Me llamo Ana. Mucho gusto.",
+      "en": "I'm Ana. Nice to meet you.",
+      "task": "Say it's nice to meet her too.",
+      "answers": [
+       "Encantado.",
+       "Mucho gusto.",
+       "Encantada."
+      ],
+      "need": [
+       [
+        "mucho gusto",
+        "encantado",
+        "encantada",
+        "igualmente"
+       ]
+      ]
+     },
+     {
+      "say": "Bueno, hasta luego.",
+      "en": "Well, see you later.",
+      "task": "Say goodbye.",
+      "answers": [
+       "Adiós, hasta luego."
+      ],
+      "need": [
+       [
+        "adiós",
+        "hasta luego",
+        "hasta pronto",
+        "hasta mañana",
+        "chao"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "u2",
@@ -401,7 +491,70 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "Ana chats with you at a language exchange.",
+    "partner": "Ana",
+    "turns": [
+     {
+      "say": "¿De dónde eres?",
+      "en": "Where are you from?",
+      "task": "Say where you're from.",
+      "answers": [
+       "Soy de Estados Unidos."
+      ],
+      "need": [
+       [
+        "soy de"
+       ]
+      ],
+      "free": true
+     },
+     {
+      "say": "¿Eres estudiante?",
+      "en": "Are you a student?",
+      "task": "Say no, you're not a student.",
+      "answers": [
+       "No, no soy estudiante."
+      ],
+      "need": [
+       [
+        "no soy estudiante"
+       ]
+      ]
+     },
+     {
+      "say": "¿Y tus amigos? ¿Son de aquí?",
+      "en": "And your friends? Are they from here?",
+      "task": "Say no, they're from England.",
+      "answers": [
+       "No, son de Inglaterra."
+      ],
+      "need": [
+       [
+        "inglaterra"
+       ]
+      ]
+     },
+     {
+      "say": "¿Sois turistas?",
+      "en": "Are you guys tourists?",
+      "task": "Say yes, you guys are tourists.",
+      "answers": [
+       "Sí, somos turistas."
+      ],
+      "need": [
+       [
+        "somos turistas"
+       ]
+      ]
+     }
+    ],
+    "close": {
+     "say": "¡Bienvenidos a Madrid!",
+     "en": "Welcome to Madrid!"
+    }
+   }
   },
   {
    "id": "u3",
@@ -615,7 +768,80 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You walk up to the counter of a bar in Madrid with a friend.",
+    "partner": "Camarero",
+    "turns": [
+     {
+      "say": "Hola, ¿qué te pongo?",
+      "en": "Hi, what can I get you?",
+      "task": "Order a coffee with milk.",
+      "answers": [
+       "Un café con leche, por favor.",
+       "Quiero un café con leche, por favor."
+      ],
+      "need": [
+       [
+        "café con leche"
+       ]
+      ]
+     },
+     {
+      "say": "¿Algo más?",
+      "en": "Anything else?",
+      "task": "Ask for toast with tomato too.",
+      "answers": [
+       "Sí, una tostada con tomate."
+      ],
+      "need": [
+       [
+        "tostada"
+       ]
+      ]
+     },
+     {
+      "say": "Muy bien. ¿Y tu amigo?",
+      "en": "Great. And your friend?",
+      "task": "Say he wants a beer.",
+      "answers": [
+       "Quiere una cerveza."
+      ],
+      "need": [
+       [
+        "cerveza",
+        "caña"
+       ]
+      ]
+     },
+     {
+      "say": "Ahora mismo.",
+      "en": "Coming right up.",
+      "task": "Ask how much it is.",
+      "answers": [
+       "¿Cuánto es?"
+      ],
+      "need": [
+       [
+        "cuánto"
+       ]
+      ]
+     },
+     {
+      "say": "Son seis euros.",
+      "en": "That's six euros.",
+      "task": "Hand over the money and say thanks.",
+      "answers": [
+       "Aquí tienes. Gracias."
+      ],
+      "need": [
+       [
+        "gracias"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "u4",
@@ -823,7 +1049,73 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You're lost near the Puerta del Sol and stop a woman in the street.",
+    "partner": "Señora",
+    "turns": [
+     {
+      "say": "¿Sí? Dime.",
+      "en": "Yes? Go ahead.",
+      "task": "Excuse yourself and ask where the metro station is.",
+      "answers": [
+       "Perdona, ¿dónde está la estación de metro?"
+      ],
+      "need": [
+       [
+        "dónde"
+       ],
+       [
+        "estación",
+        "metro"
+       ]
+      ]
+     },
+     {
+      "say": "Todo recto y a la izquierda.",
+      "en": "Straight ahead and to the left.",
+      "task": "Ask if it's far from here.",
+      "answers": [
+       "¿Está lejos de aquí?"
+      ],
+      "need": [
+       [
+        "lejos"
+       ]
+      ]
+     },
+     {
+      "say": "No, está a cinco minutos.",
+      "en": "No, it's five minutes away.",
+      "task": "Ask if there's a pharmacy around here.",
+      "answers": [
+       "¿Hay una farmacia por aquí?"
+      ],
+      "need": [
+       [
+        "farmacia"
+       ]
+      ]
+     },
+     {
+      "say": "Sí, hay una al lado del banco.",
+      "en": "Yes, there's one next to the bank.",
+      "task": "Thank her.",
+      "answers": [
+       "Muchas gracias."
+      ],
+      "need": [
+       [
+        "gracias"
+       ]
+      ]
+     }
+    ],
+    "close": {
+     "say": "De nada.",
+     "en": "You're welcome."
+    }
+   }
   },
   {
    "id": "u5",
@@ -1034,7 +1326,82 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You and a friend arrive at a restaurant for dinner.",
+    "partner": "Camarera",
+    "turns": [
+     {
+      "say": "Buenas noches. ¿Cuántos sois?",
+      "en": "Good evening. How many of you are there?",
+      "task": "Say there are two of you and ask for a table.",
+      "answers": [
+       "Somos dos. ¿Hay mesa?",
+       "Una mesa para dos, por favor."
+      ],
+      "need": [
+       [
+        "dos"
+       ],
+       [
+        "mesa"
+       ]
+      ]
+     },
+     {
+      "say": "Aquí tenéis la carta. ¿De primero?",
+      "en": "Here's the menu. For the first course?",
+      "task": "Order the salad as a starter.",
+      "answers": [
+       "De primero, la ensalada."
+      ],
+      "need": [
+       [
+        "ensalada"
+       ]
+      ]
+     },
+     {
+      "say": "¿Y de segundo?",
+      "en": "And for the main course?",
+      "task": "Order the fish.",
+      "answers": [
+       "De segundo, el pescado."
+      ],
+      "need": [
+       [
+        "pescado"
+       ]
+      ]
+     },
+     {
+      "say": "¿Y para beber?",
+      "en": "And to drink?",
+      "task": "Ask for sparkling water.",
+      "answers": [
+       "Agua con gas, por favor."
+      ],
+      "need": [
+       [
+        "agua con gas"
+       ]
+      ]
+     },
+     {
+      "say": "¿Algo más?",
+      "en": "Anything else?",
+      "task": "Say no thanks, and ask for the check.",
+      "answers": [
+       "No, gracias. La cuenta, por favor."
+      ],
+      "need": [
+       [
+        "cuenta"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "u6",
@@ -1244,7 +1611,72 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You're at the ticket office at Atocha station.",
+    "partner": "Empleada",
+    "turns": [
+     {
+      "say": "Hola, buenos días.",
+      "en": "Hello, good morning.",
+      "task": "Ask for a ticket to Toledo.",
+      "answers": [
+       "Quiero un billete para Toledo, por favor."
+      ],
+      "need": [
+       [
+        "billete"
+       ],
+       [
+        "toledo"
+       ]
+      ]
+     },
+     {
+      "say": "¿De ida o de ida y vuelta?",
+      "en": "One way or round trip?",
+      "task": "Say round trip, please.",
+      "answers": [
+       "De ida y vuelta, por favor."
+      ],
+      "need": [
+       [
+        "ida y vuelta"
+       ]
+      ]
+     },
+     {
+      "say": "Son veinte euros.",
+      "en": "That's twenty euros.",
+      "task": "Ask what time the train leaves.",
+      "answers": [
+       "¿A qué hora sale el tren?"
+      ],
+      "need": [
+       [
+        "qué hora"
+       ]
+      ]
+     },
+     {
+      "say": "A las diez y media.",
+      "en": "At half past ten.",
+      "task": "Ask which platform.",
+      "answers": [
+       "¿De qué andén?"
+      ],
+      "need": [
+       [
+        "andén"
+       ]
+      ]
+     }
+    ],
+    "close": {
+     "say": "Del andén cinco. Buen viaje.",
+     "en": "From platform five. Have a good trip."
+    }
+   }
   },
   {
    "id": "u7",
@@ -1442,7 +1874,84 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You walk into a clothes shop.",
+    "partner": "Dependienta",
+    "turns": [
+     {
+      "say": "Hola, ¿te puedo ayudar?",
+      "en": "Hi, can I help you?",
+      "task": "Say you're looking for a jacket.",
+      "answers": [
+       "Sí, busco una chaqueta."
+      ],
+      "need": [
+       [
+        "chaqueta"
+       ]
+      ]
+     },
+     {
+      "say": "¿De qué talla?",
+      "en": "What size?",
+      "task": "Say medium, and ask if they have it in black.",
+      "answers": [
+       "Mediana. ¿La tenéis en negro?"
+      ],
+      "need": [
+       [
+        "mediana"
+       ],
+       [
+        "negro",
+        "negra"
+       ]
+      ]
+     },
+     {
+      "say": "Sí, esta es negra.",
+      "en": "Yes, this one is black.",
+      "task": "Ask how much it costs.",
+      "answers": [
+       "¿Cuánto cuesta?"
+      ],
+      "need": [
+       [
+        "cuánto"
+       ]
+      ]
+     },
+     {
+      "say": "Cuesta cuarenta euros.",
+      "en": "It's forty euros.",
+      "task": "Say you'll take it.",
+      "answers": [
+       "Perfecto, me la llevo."
+      ],
+      "need": [
+       [
+        "me la llevo",
+        "me lo llevo",
+        "la quiero"
+       ]
+      ]
+     },
+     {
+      "say": "¿Cómo quieres pagar?",
+      "en": "How would you like to pay?",
+      "task": "Ask if you can pay by card.",
+      "answers": [
+       "¿Puedo pagar con tarjeta?"
+      ],
+      "need": [
+       [
+        "tarjeta"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "u8",
@@ -1652,7 +2161,71 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You're having a drink with Ana after work.",
+    "partner": "Ana",
+    "turns": [
+     {
+      "say": "¿Te gusta Madrid?",
+      "en": "Do you like Madrid?",
+      "task": "Say yes, you like it a lot.",
+      "answers": [
+       "Sí, me gusta mucho."
+      ],
+      "need": [
+       [
+        "me gusta",
+        "me encanta"
+       ]
+      ]
+     },
+     {
+      "say": "¿Y la comida?",
+      "en": "And the food?",
+      "task": "Say you love it, especially the tapas.",
+      "answers": [
+       "Me encanta. Me gustan mucho las tapas."
+      ],
+      "need": [
+       [
+        "tapas"
+       ]
+      ]
+     },
+     {
+      "say": "¿Qué haces este fin de semana?",
+      "en": "What are you doing this weekend?",
+      "task": "Say you're going to a museum with some friends.",
+      "answers": [
+       "Voy al museo con unos amigos."
+      ],
+      "need": [
+       [
+        "museo"
+       ]
+      ]
+     },
+     {
+      "say": "¿Hablas español en el trabajo?",
+      "en": "Do you speak Spanish at work?",
+      "task": "Say a little; you almost always speak English.",
+      "answers": [
+       "Un poco. Casi siempre hablo inglés."
+      ],
+      "need": [
+       [
+        "un poco",
+        "inglés"
+       ]
+      ]
+     }
+    ],
+    "close": {
+     "say": "¡Pues hablas muy bien!",
+     "en": "Well, you speak very well!"
+    }
+   }
   },
   {
    "id": "u9",
@@ -1852,7 +2425,71 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "Ana introduces you to a friend, who asks about your job.",
+    "partner": "Marta",
+    "turns": [
+     {
+      "say": "¿A qué te dedicas?",
+      "en": "What do you do?",
+      "task": "Say what you do for work.",
+      "answers": [
+       "Soy ingeniero."
+      ],
+      "need": [
+       [
+        "soy",
+        "trabajo"
+       ]
+      ],
+      "free": true
+     },
+     {
+      "say": "¿Trabajas en la oficina?",
+      "en": "Do you work in the office?",
+      "task": "Say you work from home on Fridays.",
+      "answers": [
+       "Trabajo desde casa los viernes."
+      ],
+      "need": [
+       [
+        "casa"
+       ]
+      ]
+     },
+     {
+      "say": "¿A qué hora empiezas?",
+      "en": "What time do you start?",
+      "task": "Say you start at nine.",
+      "answers": [
+       "Empiezo a las nueve."
+      ],
+      "need": [
+       [
+        "nueve"
+       ]
+      ]
+     },
+     {
+      "say": "¿Te gusta tu trabajo?",
+      "en": "Do you like your job?",
+      "task": "Say yes, but you have a lot of meetings.",
+      "answers": [
+       "Sí, pero tengo muchas reuniones."
+      ],
+      "need": [
+       [
+        "reuniones"
+       ]
+      ]
+     }
+    ],
+    "close": {
+     "say": "¡Como todos!",
+     "en": "Like everyone!"
+    }
+   }
   }
  ]
 }

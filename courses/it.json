@@ -190,7 +190,92 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You meet Giulia at a friend's party in Rome.",
+    "partner": "Giulia",
+    "turns": [
+     {
+      "say": "Ciao! Buonasera.",
+      "en": "Hi! Good evening.",
+      "task": "Greet her back.",
+      "answers": [
+       "Ciao, buonasera."
+      ],
+      "need": [
+       [
+        "ciao",
+        "buonasera",
+        "buongiorno",
+        "salve"
+       ]
+      ]
+     },
+     {
+      "say": "Come stai?",
+      "en": "How are you?",
+      "task": "Say you're well, and ask how she is.",
+      "answers": [
+       "Bene, grazie. E tu?"
+      ],
+      "need": [
+       [
+        "bene"
+       ],
+       [
+        "e tu",
+        "come stai",
+        "e lei"
+       ]
+      ]
+     },
+     {
+      "say": "Bene anch'io. Come ti chiami?",
+      "en": "I'm well too. What's your name?",
+      "task": "Tell her your name.",
+      "answers": [
+       "Mi chiamo Leo."
+      ],
+      "need": [
+       [
+        "mi chiamo",
+        "sono"
+       ]
+      ],
+      "free": true
+     },
+     {
+      "say": "Mi chiamo Giulia. Piacere.",
+      "en": "I'm Giulia. Nice to meet you.",
+      "task": "Say it's nice to meet her too.",
+      "answers": [
+       "Piacere mio."
+      ],
+      "need": [
+       [
+        "piacere"
+       ]
+      ]
+     },
+     {
+      "say": "Allora, a dopo!",
+      "en": "Well, see you later!",
+      "task": "Say goodbye.",
+      "answers": [
+       "Ciao, a dopo."
+      ],
+      "need": [
+       [
+        "ciao",
+        "a dopo",
+        "arrivederci",
+        "a presto",
+        "a domani"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "u2",
@@ -388,7 +473,71 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "Giulia chats with you at a language exchange.",
+    "partner": "Giulia",
+    "turns": [
+     {
+      "say": "Di dove sei?",
+      "en": "Where are you from?",
+      "task": "Say where you're from.",
+      "answers": [
+       "Sono di Chicago."
+      ],
+      "need": [
+       [
+        "sono di"
+       ]
+      ],
+      "free": true
+     },
+     {
+      "say": "Sei studente?",
+      "en": "Are you a student?",
+      "task": "Say no, you're not a student.",
+      "answers": [
+       "No, non sono studente."
+      ],
+      "need": [
+       [
+        "non sono studente",
+        "non sono studentessa"
+       ]
+      ]
+     },
+     {
+      "say": "E i tuoi amici? Sono di qui?",
+      "en": "And your friends? Are they from here?",
+      "task": "Say no, they're from London.",
+      "answers": [
+       "No, sono di Londra."
+      ],
+      "need": [
+       [
+        "londra"
+       ]
+      ]
+     },
+     {
+      "say": "Siete turisti?",
+      "en": "Are you guys tourists?",
+      "task": "Say yes, you guys are tourists.",
+      "answers": [
+       "Sì, siamo turisti."
+      ],
+      "need": [
+       [
+        "siamo turisti"
+       ]
+      ]
+     }
+    ],
+    "close": {
+     "say": "Benvenuti a Roma!",
+     "en": "Welcome to Rome!"
+    }
+   }
   },
   {
    "id": "u3",
@@ -598,7 +747,78 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You walk up to the counter of a café in Rome with a friend.",
+    "partner": "Barista",
+    "turns": [
+     {
+      "say": "Buongiorno, cosa prende?",
+      "en": "Good morning, what will you have?",
+      "task": "Order a cappuccino.",
+      "answers": [
+       "Un cappuccino, per favore."
+      ],
+      "need": [
+       [
+        "cappuccino"
+       ]
+      ]
+     },
+     {
+      "say": "Altro?",
+      "en": "Anything else?",
+      "task": "Ask for a croissant (a cornetto) too.",
+      "answers": [
+       "Sì, un cornetto."
+      ],
+      "need": [
+       [
+        "cornetto"
+       ]
+      ]
+     },
+     {
+      "say": "E per il suo amico?",
+      "en": "And for your friend?",
+      "task": "Order a beer for him.",
+      "answers": [
+       "Una birra, per favore."
+      ],
+      "need": [
+       [
+        "birra"
+       ]
+      ]
+     },
+     {
+      "say": "Ecco a lei.",
+      "en": "Here you are.",
+      "task": "Ask how much you owe.",
+      "answers": [
+       "Quanto le devo?"
+      ],
+      "need": [
+       [
+        "quanto"
+       ]
+      ]
+     },
+     {
+      "say": "Sono sei euro.",
+      "en": "That's six euros.",
+      "task": "Hand over the money and say thanks.",
+      "answers": [
+       "Ecco. Grazie."
+      ],
+      "need": [
+       [
+        "grazie"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "u4",
@@ -798,7 +1018,74 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You're lost near Piazza Navona and stop a woman in the street.",
+    "partner": "Signora",
+    "turns": [
+     {
+      "say": "Sì?",
+      "en": "Yes?",
+      "task": "Excuse yourself and ask where the station is.",
+      "answers": [
+       "Scusi, dov'è la stazione?"
+      ],
+      "need": [
+       [
+        "dov'è",
+        "dove",
+        "dov'e"
+       ],
+       [
+        "stazione"
+       ]
+      ]
+     },
+     {
+      "say": "Sempre dritto e poi a sinistra.",
+      "en": "Straight ahead and then left.",
+      "task": "Ask if it's far from here.",
+      "answers": [
+       "È lontano da qui?"
+      ],
+      "need": [
+       [
+        "lontano"
+       ]
+      ]
+     },
+     {
+      "say": "No, sono cinque minuti a piedi.",
+      "en": "No, it's five minutes on foot.",
+      "task": "Ask if there's a pharmacy near here.",
+      "answers": [
+       "C'è una farmacia qui vicino?"
+      ],
+      "need": [
+       [
+        "farmacia"
+       ]
+      ]
+     },
+     {
+      "say": "Sì, accanto alla banca.",
+      "en": "Yes, next to the bank.",
+      "task": "Thank her.",
+      "answers": [
+       "Grazie mille."
+      ],
+      "need": [
+       [
+        "grazie"
+       ]
+      ]
+     }
+    ],
+    "close": {
+     "say": "Prego.",
+     "en": "You're welcome."
+    }
+   }
   },
   {
    "id": "u5",
@@ -1007,7 +1294,83 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You and a friend arrive at a trattoria for dinner.",
+    "partner": "Cameriere",
+    "turns": [
+     {
+      "say": "Buonasera. Quanti siete?",
+      "en": "Good evening. How many of you are there?",
+      "task": "Say there are two of you and ask for a table.",
+      "answers": [
+       "Siamo in due. C'è un tavolo?"
+      ],
+      "need": [
+       [
+        "due"
+       ],
+       [
+        "tavolo"
+       ]
+      ]
+     },
+     {
+      "say": "Ecco il menù. Per primo?",
+      "en": "Here's the menu. For the first course?",
+      "task": "Order the lasagne as a first course.",
+      "answers": [
+       "Per primo le lasagne."
+      ],
+      "need": [
+       [
+        "lasagne",
+        "lasagna"
+       ]
+      ]
+     },
+     {
+      "say": "E per secondo?",
+      "en": "And for the second course?",
+      "task": "Order the fish.",
+      "answers": [
+       "Per secondo il pesce."
+      ],
+      "need": [
+       [
+        "pesce"
+       ]
+      ]
+     },
+     {
+      "say": "E da bere?",
+      "en": "And to drink?",
+      "task": "Ask for sparkling water.",
+      "answers": [
+       "Acqua frizzante, per favore."
+      ],
+      "need": [
+       [
+        "frizzante",
+        "gassata"
+       ]
+      ]
+     },
+     {
+      "say": "Altro?",
+      "en": "Anything else?",
+      "task": "Say no thanks, and ask for the check.",
+      "answers": [
+       "No, grazie. Il conto, per favore."
+      ],
+      "need": [
+       [
+        "conto"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "u6",
@@ -1214,7 +1577,72 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You're at the ticket office at Roma Termini.",
+    "partner": "Impiegata",
+    "turns": [
+     {
+      "say": "Buongiorno.",
+      "en": "Good morning.",
+      "task": "Ask for a ticket to Florence.",
+      "answers": [
+       "Un biglietto per Firenze, per favore."
+      ],
+      "need": [
+       [
+        "biglietto"
+       ],
+       [
+        "firenze"
+       ]
+      ]
+     },
+     {
+      "say": "Solo andata o andata e ritorno?",
+      "en": "One way or round trip?",
+      "task": "Say round trip, please.",
+      "answers": [
+       "Andata e ritorno, per favore."
+      ],
+      "need": [
+       [
+        "andata e ritorno"
+       ]
+      ]
+     },
+     {
+      "say": "Sono quaranta euro.",
+      "en": "That's forty euros.",
+      "task": "Ask what time the train leaves.",
+      "answers": [
+       "A che ora parte il treno?"
+      ],
+      "need": [
+       [
+        "che ora"
+       ]
+      ]
+     },
+     {
+      "say": "Alle dieci e mezza.",
+      "en": "At half past ten.",
+      "task": "Ask which platform.",
+      "answers": [
+       "Da quale binario?"
+      ],
+      "need": [
+       [
+        "binario"
+       ]
+      ]
+     }
+    ],
+    "close": {
+     "say": "Dal binario cinque. Buon viaggio.",
+     "en": "From platform five. Have a good trip."
+    }
+   }
   },
   {
    "id": "u7",
@@ -1411,7 +1839,83 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You walk into a clothes shop.",
+    "partner": "Commessa",
+    "turns": [
+     {
+      "say": "Buongiorno, posso aiutarla?",
+      "en": "Good morning, can I help you?",
+      "task": "Say you're looking for a jacket.",
+      "answers": [
+       "Sì, cerco una giacca."
+      ],
+      "need": [
+       [
+        "giacca"
+       ]
+      ]
+     },
+     {
+      "say": "Che taglia porta?",
+      "en": "What size are you?",
+      "task": "Say medium, and ask if they have it in blue.",
+      "answers": [
+       "Media. Ce l'avete in blu?"
+      ],
+      "need": [
+       [
+        "media",
+        "m"
+       ],
+       [
+        "blu"
+       ]
+      ]
+     },
+     {
+      "say": "Sì, questa è blu.",
+      "en": "Yes, this one is blue.",
+      "task": "Ask how much it costs.",
+      "answers": [
+       "Quanto costa?"
+      ],
+      "need": [
+       [
+        "quanto"
+       ]
+      ]
+     },
+     {
+      "say": "Costa quaranta euro.",
+      "en": "It's forty euros.",
+      "task": "Say you'll take it.",
+      "answers": [
+       "Perfetto, la prendo."
+      ],
+      "need": [
+       [
+        "la prendo",
+        "lo prendo"
+       ]
+      ]
+     },
+     {
+      "say": "Come paga?",
+      "en": "How are you paying?",
+      "task": "Ask if you can pay by card.",
+      "answers": [
+       "Posso pagare con la carta?"
+      ],
+      "need": [
+       [
+        "carta"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "u8",
@@ -1622,7 +2126,72 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You're having a drink with Giulia after work.",
+    "partner": "Giulia",
+    "turns": [
+     {
+      "say": "Ti piace Roma?",
+      "en": "Do you like Rome?",
+      "task": "Say yes, you like it a lot.",
+      "answers": [
+       "Sì, mi piace molto."
+      ],
+      "need": [
+       [
+        "mi piace",
+        "adoro",
+        "sì"
+       ]
+      ]
+     },
+     {
+      "say": "E il cibo?",
+      "en": "And the food?",
+      "task": "Say you love it, especially the supplì.",
+      "answers": [
+       "Lo adoro. Mi piacciono molto i supplì."
+      ],
+      "need": [
+       [
+        "supplì"
+       ]
+      ]
+     },
+     {
+      "say": "Cosa fai questo fine settimana?",
+      "en": "What are you doing this weekend?",
+      "task": "Say you're going to a museum with some friends.",
+      "answers": [
+       "Vado al museo con degli amici."
+      ],
+      "need": [
+       [
+        "museo"
+       ]
+      ]
+     },
+     {
+      "say": "Parli italiano al lavoro?",
+      "en": "Do you speak Italian at work?",
+      "task": "Say a little; you almost always speak English.",
+      "answers": [
+       "Un po'. Quasi sempre parlo inglese."
+      ],
+      "need": [
+       [
+        "un po",
+        "inglese"
+       ]
+      ]
+     }
+    ],
+    "close": {
+     "say": "Ma parli benissimo!",
+     "en": "But you speak really well!"
+    }
+   }
   },
   {
    "id": "u9",
@@ -1822,7 +2391,71 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "Giulia introduces you to a friend, who asks about your job.",
+    "partner": "Marco",
+    "turns": [
+     {
+      "say": "Che lavoro fai?",
+      "en": "What do you do?",
+      "task": "Say what you do for work.",
+      "answers": [
+       "Sono ingegnere."
+      ],
+      "need": [
+       [
+        "sono",
+        "lavoro"
+       ]
+      ],
+      "free": true
+     },
+     {
+      "say": "Lavori in ufficio?",
+      "en": "Do you work in the office?",
+      "task": "Say you work from home on Fridays.",
+      "answers": [
+       "No, il venerdì lavoro da casa."
+      ],
+      "need": [
+       [
+        "casa"
+       ]
+      ]
+     },
+     {
+      "say": "A che ora cominci?",
+      "en": "What time do you start?",
+      "task": "Say you start at nine.",
+      "answers": [
+       "Comincio alle nove."
+      ],
+      "need": [
+       [
+        "nove"
+       ]
+      ]
+     },
+     {
+      "say": "Ti piace il tuo lavoro?",
+      "en": "Do you like your job?",
+      "task": "Say yes, but you have a lot of meetings.",
+      "answers": [
+       "Sì, ma ho molte riunioni."
+      ],
+      "need": [
+       [
+        "riunioni"
+       ]
+      ]
+     }
+    ],
+    "close": {
+     "say": "Come tutti!",
+     "en": "Like everyone!"
+    }
+   }
   }
  ]
 }

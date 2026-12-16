@@ -1,12 +1,13 @@
 # Autopilot
 
-A language app built on the FSI drill method: memorise a short real-life dialogue, drill its patterns until the answer comes out on autopilot, without thinking, and review on a spaced schedule. It ships with Spanish (Spain), French, Italian, Japanese and Thai, and anyone can add a language with an AI-written course file.
+A language app built on the Speak Method's three-step loop: **Learn** a short real-life dialogue, **Practice** its patterns with FSI-style drills and spaced review until the answer comes out on autopilot, then **Apply** them in a roleplay where you answer in your own words. It ships with Spanish (Spain), French, Italian, Japanese and Thai, and anyone can add a language with an AI-written course file.
 
 **Want your own copy?** Follow [SETUP.md](SETUP.md). No coding needed.
 
 ## Features
 
 - Language picker, with separate progress for each language
+- Roleplays at the end of each unit: the other person speaks, you get a goal in English and answer freely; an answer counts if it has the key phrases (`need` in the course file). No AI service needed
 - Natural recorded audio from ElevenLabs, made once per sentence
 - Speech checking: answer out loud and the app transcribes and checks you
 - Typing mode with accent buttons

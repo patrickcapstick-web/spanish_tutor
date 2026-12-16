@@ -188,7 +188,7 @@ function checkSpoken(card, text, reading) { return check(card, spokenToText(text
 
 /* ---------- state (per language, this device) ---------- */
 function clean(r) {
-  const s = { cards: {}, streak: 0, last: 0, mode: 'speak', slow: false, hands: true, hv: 2, perDay: 10, showRom: true, variant: '', newDay: 0, newCount: 0, t: 0 };
+  const s = { cards: {}, streak: 0, last: 0, mode: 'speak', slow: false, hands: true, hv: 2, perDay: 10, showRom: true, variant: '', apply: {}, newDay: 0, newCount: 0, t: 0 };
   if (!r || typeof r !== 'object') return s;
   if (r.cards && typeof r.cards === 'object') {
     for (const k in r.cards) {
@@ -206,6 +206,7 @@ function clean(r) {
   if ([5, 10, 15, 20].includes(r.perDay)) s.perDay = r.perDay;
   if (r.showRom === false) s.showRom = false;
   if (typeof r.variant === 'string') s.variant = r.variant;
+  if (r.apply && typeof r.apply === 'object') s.apply = r.apply;
   return s;
 }
 let S = clean(null);
@@ -817,6 +818,156 @@ async function talkTranscribe(blob, tok) {
   }
 }
 
+/* ---------- Apply: guided roleplay (the Speak Method's third step) ---------- */
+// Learn = the unit's dialogue, Practice = its drills and spaced review, Apply = this: a short scene where the
+// other person speaks and you answer in your own words. No AI: each turn has a task in English, and an answer
+// passes if it contains the key phrases the turn needs (or matches one of its example answers).
+let play = null; // { u, i, log: [{ role: 'ai'|'me', text, en, rom, showEn, ok, model }], phase, tries, firstTry, done, micErr, typing, tok, hint, stuck }
+let playSeq = 0;
+let prec = null;
+let precTimer = 0;
+const rp = (ui) => (U[ui] && U[ui].roleplay) || null;
+const unitCards = (ui) => CARDS.filter((c) => c.u === ui);
+const dialogueLearned = (ui) => unitCards(ui).filter((c) => c.kind === 'line').every((c) => S.cards[c.id]);
+const unitStarted = (ui) => unitCards(ui).every((c) => S.cards[c.id]);
+const applyRec = (ui) => (S.apply && S.apply[U[ui].id]) || null;
+// The roleplay to suggest on the Today screen: the first unit whose items have all been started and whose
+// roleplay hasn't been done yet.
+const nextApply = () => U.findIndex((u, ui) => rp(ui) && unitStarted(ui) && !applyRec(ui));
+const playLive = (tok) => !!(play && play.tok === tok && !play.done);
+const playHands = () => !!(S.hands && play && !play.done && !play.stuck && tab === 'apply' && speechOn() && document.visibilityState !== 'hidden');
+const isKana = (s) => /^[ぁ-ヿー]+$/.test(s);
+
+function rpMatch(turn, input, reading) {
+  const n = norm(String(input).replace(/-/g, ' '));
+  if (!n) return false;
+  if (check({ alts: turn.answers, kana: turn.kana || null }, input, reading) !== 'no') return true;
+  if (!turn.need || !turn.need.length) return false;
+  const hay = bare(C.noSpaces ? n : ` ${n} `);
+  const kanaHay = turn.needKana ? [isKana(n) ? phon(n) : '', reading ? phon(norm(reading)) : ''].filter(Boolean) : [];
+  return turn.need.every((g, gi) => g.some((alt, ai) => {
+    const a = bare(norm(R(alt).replace(/-/g, ' ')));
+    if (a && hay.includes(C.noSpaces ? a : ` ${a} `)) return true;
+    const k = turn.needKana && turn.needKana[gi] && turn.needKana[gi][ai];
+    return !!k && kanaHay.some((h) => h.includes(phon(k)));
+  }));
+}
+function startPlay(ui) {
+  if (!rp(ui)) return;
+  unlockAudio();
+  stopRec(true); stopPlayRec(true); stopAll();
+  play = { u: ui, i: 0, log: [], phase: null, tries: 0, firstTry: 0, done: false, micErr: '', typing: S.mode === 'type' || !speechOn(), tok: ++playSeq, hint: false, stuck: false };
+  tab = 'apply';
+  window.scrollTo(0, 0);
+  playTurn();
+}
+function playTurn() {
+  const t = rp(play.u).turns[play.i];
+  const tok = play.tok;
+  Object.assign(play, { tries: 0, hint: false, stuck: false, micErr: '' });
+  play.log.push({ role: 'ai', text: t.say, en: t.en, rom: t.rom || '', showEn: false });
+  render();
+  say(t.say, () => { if (playLive(tok) && playHands() && !play.phase) setTimeout(() => { if (playLive(tok) && playHands() && !play.phase) startPlayRec(true); }, 150); });
+}
+// Checks one answer. Right: on to the next line. Wrong: try again with an example to look at;
+// a second miss shows a model answer you can say, then carry on.
+function playAnswer(text, reading) {
+  if (!play || play.done) return;
+  const t = rp(play.u).turns[play.i];
+  const ok = rpMatch(t, text, reading);
+  const model = R(t.answers[0]);
+  // "Also natural": a model answer under yours, except on personal turns (a name, a hometown) marked "free".
+  play.log.push({ role: 'me', text, ok, model: ok && !t.free && norm(text) !== norm(model) ? model : '' });
+  play.micErr = '';
+  if (ok) {
+    if (!play.tries) play.firstTry++;
+    rpNext();
+    return;
+  }
+  play.tries++;
+  play.hint = true;
+  if (play.tries >= 2) { play.stuck = true; render(); say(t.answers[0]); return; }
+  render();
+  const tok = play.tok;
+  say(t.say, () => { if (playLive(tok) && playHands() && !play.phase) setTimeout(() => { if (playLive(tok) && playHands() && !play.phase) startPlayRec(true); }, 150); });
+}
+function rpNext() {
+  play.i++;
+  const r = rp(play.u);
+  if (play.i < r.turns.length) { render(); setTimeout(() => { if (play && !play.done) playTurn(); }, 600); return; }
+  play.done = true;
+  if (!S.apply) S.apply = {};
+  const prev = applyRec(play.u);
+  S.apply[U[play.u].id] = { d: today(), best: Math.max(play.firstTry, prev ? prev.best : 0), of: r.turns.length };
+  touchDay(); save();
+  if (r.close) { play.log.push({ role: 'ai', text: r.close.say, en: r.close.en, rom: r.close.rom || '', showEn: false }); say(r.close.say); }
+  render();
+}
+async function startPlayRec(auto = false) {
+  if (!play || play.done || play.phase || play.stuck || starting) return;
+  const tok = play.tok;
+  starting = true;
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch {
+    starting = false;
+    if (auto && playLive(tok)) { play.micErr = 'Tap the mic to answer.'; render(); return; }
+    micBlocked = true; render(); return;
+  }
+  starting = false;
+  if (!playLive(tok) || play.phase || tab !== 'apply') { stream.getTracks().forEach((t) => t.stop()); return; }
+  stopAll();
+  const type = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm', 'audio/aac'].find((t) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
+  const chunks = [];
+  let r;
+  try { r = new MediaRecorder(stream, type ? { mimeType: type } : undefined); } catch {
+    stream.getTracks().forEach((t) => t.stop()); micBlocked = true; render(); return;
+  }
+  prec = r;
+  r.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+  r.onstop = () => {
+    stream.getTracks().forEach((t) => t.stop());
+    if (r.vad) r.vad.stop();
+    if (prec === r) prec = null;
+    if (r.discard || !playLive(tok)) return;
+    if (r.vad && r.vad.ok && !r.vad.heard && !r.manual) { play.phase = null; play.micErr = 'Nothing was heard. Tap the mic and try again.'; render(); return; }
+    playTranscribe(new Blob(chunks, { type: r.mimeType || type || 'audio/mp4' }), tok);
+  };
+  r.start();
+  Object.assign(play, { phase: 'rec', micErr: '' });
+  // Longer limits than drills: an answer in your own words can take a moment to plan.
+  r.vad = listen(stream, { wait: 12000, pauseMs: 1300, alive: () => playLive(tok) && prec === r, stopFn: () => stopPlayRec() });
+  render();
+  precTimer = setTimeout(() => stopPlayRec(), 20000);
+}
+function stopPlayRec(discard) {
+  clearTimeout(precTimer);
+  if (prec && prec.state !== 'inactive') { if (discard) prec.discard = true; prec.stop(); }
+  if (discard && play && play.phase === 'rec') play.phase = null;
+}
+async function playTranscribe(blob, tok) {
+  play.phase = 'busy';
+  render();
+  try {
+    const r = await fetch(`/api/stt?lang=${encodeURIComponent(C.speechLanguage)}`, {
+      method: 'POST', headers: { 'Content-Type': blob.type || 'application/octet-stream', 'x-passcode': PASS }, body: blob,
+    });
+    if (!playLive(tok)) return;
+    if (r.status === 401) { PASS = ''; store.set(PASS_KEY, null); needPass = true; throw new Error('passcode'); }
+    if (r.status === 400) { play.phase = null; play.micErr = 'That recording was too short. Tap and speak again.'; render(); return; }
+    if (!r.ok) throw new Error(String(r.status));
+    const j = await r.json();
+    play.phase = null;
+    if (!j.text) { play.micErr = "Didn't catch that. Tap the mic and say it again."; render(); return; }
+    playAnswer(spokenToText(j.text), j.reading);
+  } catch (e) {
+    if (!playLive(tok)) return;
+    play.phase = null;
+    play.micErr = e.message === 'passcode' ? 'Speech checking needs a passcode. Enter it on the Today screen under Settings.' : 'Could not check that recording. Try again, or type your answer.';
+    render();
+  }
+}
+function leavePlay() { stopPlayRec(true); stopAll(); play = null; }
+
 /* ---------- views ---------- */
 function seg(name, opts, val) {
   return `<div class="seg" role="group">${opts.map((o) => `<button data-act="set" data-k="${name}" data-v="${o[0]}" aria-pressed="${String(val) === String(o[0])}">${esc(o[1])}</button>`).join('')}</div>`;
@@ -855,6 +1006,8 @@ function vHome() {
       + (left ? '<button class="btn ghost wide" data-act="more">Add 5 more new items</button>' : '');
   }
   h += `<p class="muted small">Streak: ${S.streak}${S.streak === 1 ? ' day' : ' days'} · ${Object.keys(S.cards).length} of ${CARDS.length} items started</p></section>`;
+  const ap = nextApply();
+  if (ap >= 0) h += vApplyCard(ap, !n);
   h += `<section class="sheet"><p class="lbl">Settings</p>${options()}${vSpeech()}</section>`;
   return h;
 }
@@ -966,17 +1119,31 @@ function vEnd() {
     + `<div class="stats"><div><b>${sess.rev}</b><span>reviews</span></div><div><b>${sess.neu}</b><span>new items</span></div><div><b>${sess.missed.size}</b><span>needed a repeat</span></div></div>`
     + `<p class="muted">${tom} items will be due by tomorrow. Streak: ${S.streak}${S.streak === 1 ? ' day' : ' days'}.</p>`
     + (sess.lats.length ? `<p class="muted">Average time to start answering: ${(sess.lats.reduce((a, b) => a + b, 0) / sess.lats.length / 1000).toFixed(1)} s across ${sess.lats.length} spoken answers.</p>` : '')
-    + `<div class="row"><button class="btn" data-act="home" data-primary>Done</button>${left ? '<button class="btn ghost" data-act="more">Add 5 more new items</button>' : ''}</div></section>`;
+    + `<div class="row"><button class="btn" data-act="home" data-primary>Done</button>${left ? '<button class="btn ghost" data-act="more">Add 5 more new items</button>' : ''}</div></section>`
+    + (nextApply() >= 0 ? vApplyCard(nextApply(), false) : '');
 }
 function vCourse() {
   let h = '';
   U.forEach((u, ui) => {
     const cs = CARDS.filter((c) => c.u === ui);
     const seen = cs.filter((c) => S.cards[c.id]).length;
-    h += `<details${ui === 0 ? ' open' : ''}><summary><span>Unit ${ui + 1} · <span lang="${esc(C.lang)}">${esc(u.title)}</span> <span class="muted" style="font-weight:400">${esc(u.en || '')}</span></span><small>${seen} / ${cs.length} started</small></summary><div class="dbody">`
-      + `<div class="row"><button class="btn ghost" data-act="dlg" data-u="${ui}">${PLAY} Play the dialogue</button></div><ol class="dlg">`
+    const drills = cs.filter((c) => c.kind !== 'line');
+    const dSeen = drills.filter((c) => S.cards[c.id]).length;
+    const ar = applyRec(ui);
+    let apply = '';
+    if (rp(ui)) {
+      apply = `<div class="step"><p class="lbl">3 · Apply</p><p class="muted small">Roleplay: ${esc(rp(ui).scene)}</p>`;
+      if (ar) apply += `<p class="small">Done · best ${ar.best} of ${ar.of} on the first try.</p><div class="row"><button class="btn ghost" data-act="rp-start" data-u="${ui}">Play again</button></div>`;
+      else if (dialogueLearned(ui)) apply += `${unitStarted(ui) ? '' : '<p class="muted small">It works best once you’ve met all of this unit’s drills, but you can try it now.</p>'}<div class="row"><button class="btn ghost" data-act="rp-start" data-u="${ui}">Start the roleplay</button></div>`;
+      else apply += '<p class="muted small">Unlocks once you’ve learned this unit’s dialogue in your daily session.</p>';
+      apply += '</div>';
+    }
+    h += `<details${ui === 0 ? ' open' : ''}><summary><span>Unit ${ui + 1} · <span lang="${esc(C.lang)}">${esc(u.title)}</span> <span class="muted" style="font-weight:400">${esc(u.en || '')}</span></span><small>${seen} / ${cs.length} started${ar ? ' · roleplay done' : ''}</small></summary><div class="dbody">`
+      + `<div class="step"><p class="lbl">1 · Learn</p><div class="row"><button class="btn ghost" data-act="dlg" data-u="${ui}">${PLAY} Play the dialogue</button></div><ol class="dlg">`
       + u.dialogue.map((l) => `<li><button class="play" data-act="say" data-t="${esc(l.target)}" aria-label="Play this line">${PLAY}</button><div><p class="who">${esc(l.speaker)}</p><p class="l-es" lang="${esc(C.lang)}">${esc(R(l.target))}</p>${romLine(l.rom, 'l-rom')}<p class="l-en">${esc(l.en)}</p></div></li>`).join('')
-      + `</ol>${u.note ? `<p class="note">${noteHtml(u.note)}</p>` : ''}</div></details>`;
+      + `</ol>${u.note ? `<p class="note">${noteHtml(u.note)}</p>` : ''}</div>`
+      + `<div class="step"><p class="lbl">2 · Practice</p><p class="muted small">${dSeen} of ${drills.length} drill items started. They come up in your daily session, and reviews come back on a schedule until they’re automatic.</p></div>`
+      + `${apply}</div></details>`;
   });
   h += `<div class="row">${confirmReset
     ? `<span class="muted">Erase all ${esc(C.name)} progress on this device?</span><button class="btn" data-act="reset">Erase</button><button class="btn ghost" data-act="noreset">Cancel</button>`
@@ -999,7 +1166,13 @@ function vPick() {
 }
 function vGuide() {
   return `<section class="sheet guide"><p class="lbl">Guide</p><h1>How to use Autopilot</h1>
-<p>Autopilot teaches the way US diplomats are trained: you memorize short real-life dialogues, then repeat drills until the answer comes out on autopilot, without thinking. About 10 to 15 minutes a day works best.</p>
+<p>Autopilot follows the Speak Method, a three-step loop: <b>Learn</b> the phrases people actually use, <b>Practice</b> them until they come out on autopilot, then <b>Apply</b> them in a conversation. The practice step uses the pattern drills US diplomats are trained with, plus spaced review. About 10 to 15 minutes a day works best.</p>
+<h2>The three steps</h2>
+<ol>
+<li><b>Learn.</b> Each unit opens with a short real-life dialogue. Its lines arrive a few at a time in your daily session: listen, say it, repeat it.</li>
+<li><b>Practice.</b> Drills on the same patterns come up in the same session, and everything you've learned comes back on a schedule until it's automatic.</li>
+<li><b>Apply.</b> Once you've started every item in a unit, its roleplay appears on the Today screen. The other person speaks, you get a goal in English such as "Order a coffee with milk", and you answer in your own words. There's no script to read. Any answer with the right key phrases counts. If it isn't quite there, you see an example and try again. You can replay any roleplay from the Course tab.</li>
+</ol>
 <h2>Your daily session</h2>
 <ol>
 <li><b>Start session</b> on the Today screen. It mixes reviews that are due with a few new items.</li>
@@ -1093,9 +1266,65 @@ function vTalk() {
   }
   return h;
 }
+function vApply() {
+  const r = rp(play.u);
+  const u = U[play.u];
+  const n = r.turns.length;
+  const ex = (text, rom) => `<p class="model"><span lang="${esc(C.lang)}">${esc(R(text))}</span> <button class="play" data-act="say" data-t="${esc(text)}" aria-label="Play this">${PLAY}</button></p>${romLine(rom, 'l-rom')}`;
+  let h = `<div class="meta"><span>Unit ${play.u + 1} · Apply · ${esc(u.en || u.title)}</span><span>${play.done ? 'Finished' : `Line ${play.i + 1} of ${n}`}</span></div>`
+    + `<section class="sheet chat"><p class="lbl">Roleplay${r.partner ? ` · with ${esc(r.partner)}` : ''}</p><p class="muted scene">${esc(r.scene)}</p>`;
+  play.log.forEach((m, i) => {
+    if (m.role === 'ai') {
+      h += `<div class="bub ai"><button class="play" data-act="say" data-t="${esc(m.text)}" aria-label="Play this line">${PLAY}</button>`
+        + `<button class="bub-body" data-act="rp-en" data-i="${i}" aria-expanded="${m.showEn}"><span class="l-es" lang="${esc(C.lang)}">${esc(m.text)}</span>`
+        + (m.rom && showRom() ? `<span class="l-rom">${esc(m.rom)}</span>` : '')
+        + (m.showEn ? `<span class="l-en">${esc(m.en)}</span>` : '<span class="tap">Tap for English</span>')
+        + '</button></div>';
+    } else {
+      h += `<div class="bub me${m.ok ? '' : ' miss'}"><span lang="${esc(C.lang)}">${esc(m.text)}</span></div>`;
+      if (m.model) h += `<div class="natural"><span class="muted small">Also natural:</span>${ex(m.model)}</div>`;
+    }
+  });
+  if (!play.done) {
+    const t = r.turns[play.i];
+    h += `<div class="task"><p class="lbl">Your turn</p><p class="task-t">${esc(t.task)}</p>`;
+    if (play.tries && !play.stuck) h += '<p class="verdict v-no">Not quite</p><p class="muted small">Have another go. Here’s one way to say it; your own words are fine too.</p>';
+    if (play.stuck) h += '<p class="verdict v-no">Here’s one way to say it</p><p class="muted small">Say it aloud, then carry on.</p>';
+    if (play.hint || play.stuck) h += ex(t.answers[0], t.answerRom);
+    h += '</div>';
+    if (play.stuck) {
+      h += '<div class="row"><button class="btn" data-act="rp-skip" data-primary>Continue</button><button class="btn link" data-act="rp-retry">Try once more</button></div>';
+    } else if (play.typing) {
+      const keys = C.keys || [];
+      h += `<form id="af" autocomplete="off"><input type="text" id="aans" aria-label="Your answer" autocapitalize="off" autocorrect="off" spellcheck="false" lang="${esc(C.lang)}">`
+        + (keys.length ? `<div class="keys">${keys.map((k) => `<button type="button" data-act="key" data-t="${esc(k)}">${esc(k)}</button>`).join('')}</div>` : '')
+        + `<div class="row"><button class="btn" type="submit">Answer</button>${play.hint ? '' : '<button class="btn link" type="button" data-act="rp-hint">Show an example</button>'}${speechOn() ? '<button class="btn link" type="button" data-act="rp-type">Speak instead</button>' : ''}</div></form>`;
+    } else {
+      h += micHtml(play.phase, play.micErr, playHands() ? 'Listening starts after they speak.' : 'Tap and answer', 'rp-mic');
+      if (!play.phase) h += `<div class="row" style="justify-content:center">${play.hint ? '' : '<button class="btn link" data-act="rp-hint">Show an example</button>'}<button class="btn link" data-act="rp-type">Type instead</button></div>`;
+    }
+  }
+  h += '</section>';
+  if (play.done) {
+    const nx = nextApply();
+    h += `<section class="sheet"><p class="lbl">Roleplay complete</p><h1>${play.firstTry} of ${n} on the first try</h1>`
+      + `<p class="muted">${play.firstTry === n ? 'You handled the whole scene in your own words.' : 'The lines that took a second go are worth another run tomorrow.'}</p>`
+      + `<div class="row"><button class="btn" data-act="rp-close" data-primary>Done</button><button class="btn ghost" data-act="rp-start" data-u="${play.u}">Play again</button>`
+      + `${nx >= 0 && nx !== play.u ? `<button class="btn link" data-act="rp-start" data-u="${nx}">Unit ${nx + 1} roleplay</button>` : ''}</div></section>`;
+  } else {
+    h += '<div class="row"><button class="btn link" data-act="rp-close">End roleplay</button></div>';
+  }
+  return h;
+}
+function vApplyCard(ui, primary) {
+  const r = rp(ui);
+  return `<section class="sheet"><p class="lbl">Apply · Unit ${ui + 1}</p><h2>Roleplay: ${esc(U[ui].en || U[ui].title)}</h2>`
+    + `<p class="muted">${esc(r.scene)} Answer in your own words; there’s no script to read.</p>`
+    + `<button class="btn${primary ? '' : ' ghost'} wide" data-act="rp-start" data-u="${ui}"${primary ? ' data-primary' : ''}>Start the roleplay</button></section>`;
+}
 function vHeader() {
   const nav = [['today', 'Today'], ['course', 'Course'], ...(chatOn && C ? [['talk', 'Talk']] : []), ['guide', 'Guide']]
-    .map(([k, l]) => `<button data-tab="${k}" aria-current="${tab === k ? 'page' : 'false'}">${l}</button>`).join('');
+    .map(([k, l]) => `<button data-tab="${k}" aria-current="${tab === k || (tab === 'apply' && k === 'today') ? 'page' : 'false'}">${l}</button>`).join('');
   $('#nav').innerHTML = nav;
   const sel = $('#langsel');
   sel.innerHTML = (C ? '' : '<option value="" selected disabled>Choose language</option>')
@@ -1108,10 +1337,17 @@ function render() {
   else if (tab === 'pick' || !C) html = vPick();
   else if (tab === 'course') html = vCourse();
   else if (tab === 'talk') html = chatOn ? vTalk() : vHome();
+  else if (tab === 'apply') html = play ? vApply() : vHome();
   else html = !sess ? vHome() : sess.end ? vEnd() : vSession();
   $('#view').innerHTML = html;
   const f = $('#ans') || $('[data-primary]');
   if (f && sess && tab === 'today') { try { f.focus({ preventScroll: true }); } catch {} }
+  if (tab === 'apply' && play) {
+    const t = $('#aans');
+    if (t) { try { t.focus({ preventScroll: true }); } catch {} }
+    const last = $('#view .chat .task') || $('#view .chat .bub:last-of-type');
+    if (last) last.scrollIntoView({ block: 'nearest' });
+  }
   if (tab === 'talk' && talk) {
     const t = $('#tans');
     if (t && !t.disabled) { try { t.focus({ preventScroll: true }); } catch {} }
@@ -1127,7 +1363,7 @@ async function openCourse(id) {
       fetch(`/courses/${id}.json`, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
       fetch(`/audio/${id}/manifest.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : { files: {} })).catch(() => ({ files: {} })),
     ]);
-    stopRec(true); stopTalkRec(true); stopAll();
+    stopRec(true); stopTalkRec(true); leavePlay();
     talk = null; talkUnit = null; talkAudio.clear();
     buildCards(course);
     AUDIO = manifest && manifest.files ? manifest : { files: {} };
@@ -1150,7 +1386,7 @@ async function openCourse(id) {
 /* ---------- events ---------- */
 document.addEventListener('click', async (e) => {
   const tb = e.target.closest('[data-tab]');
-  if (tb) { tab = tb.dataset.tab; confirmReset = false; copied = false; if (sess && tab !== 'today') { stopRec(true); stopAll(); } if (talk && tab !== 'talk') { stopTalkRec(true); stopAll(); } render(); window.scrollTo(0, 0); return; }
+  if (tb) { tab = tb.dataset.tab; confirmReset = false; copied = false; if (sess && tab !== 'today') { stopRec(true); stopAll(); } if (talk && tab !== 'talk') { stopTalkRec(true); stopAll(); } if (play && tab !== 'apply') leavePlay(); render(); window.scrollTo(0, 0); return; }
   const b = e.target.closest('[data-act]');
   if (!b) return;
   const a = b.dataset.act;
@@ -1164,6 +1400,14 @@ document.addEventListener('click', async (e) => {
   }
   else if (a === 'pause') togglePause();
   else if (a === 'talk-start') startTalk(+b.dataset.u);
+  else if (a === 'rp-start') { if (sess && !sess.end) { stopRec(true); stopNext(); sess = null; } startPlay(+b.dataset.u); }
+  else if (a === 'rp-mic') { unlockAudio(); if (play.phase === 'rec') { if (prec) prec.manual = true; stopPlayRec(); } else if (!play.phase) startPlayRec(); }
+  else if (a === 'rp-en') { const m = play.log[+b.dataset.i]; m.showEn = !m.showEn; render(); }
+  else if (a === 'rp-hint') { play.hint = true; render(); say(rp(play.u).turns[play.i].answers[0]); }
+  else if (a === 'rp-type') { stopPlayRec(true); play.typing = !play.typing; play.micErr = ''; render(); }
+  else if (a === 'rp-skip') { stopAll(); rpNext(); }
+  else if (a === 'rp-retry') { play.stuck = false; render(); if (playHands()) startPlayRec(true); }
+  else if (a === 'rp-close') { leavePlay(); tab = 'today'; render(); window.scrollTo(0, 0); }
   else if (a === 'talk-mic') { unlockAudio(); if (talk.phase === 'rec') stopTalkRec(); else if (!talk.phase) startTalkRec(); }
   else if (a === 'talk-en') { const m = talk.msgs[+b.dataset.i]; m.showEn = !m.showEn; render(); }
   else if (a === 'talk-type') { stopTalkRec(true); talk.typing = !talk.typing; talk.micErr = ''; render(); }
@@ -1194,7 +1438,7 @@ document.addEventListener('click', async (e) => {
     } catch { window.open('/course-prompt.txt', '_blank'); }
   }
   else if (a === 'key') {
-    const i = $('#ans') || $('#tans');
+    const i = $('#ans') || $('#tans') || $('#aans');
     if (i) {
       const s = i.selectionStart ?? i.value.length;
       const x = i.selectionEnd ?? s;
@@ -1211,6 +1455,7 @@ document.addEventListener('click', async (e) => {
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'hidden') return;
   if (talk) { stopTalkRec(true); stopAll(); render(); }
+  if (play) { stopPlayRec(true); stopAll(); render(); }
   if (!sess || sess.end) return;
   stopRec(true);
   stopAll();
@@ -1226,6 +1471,7 @@ document.addEventListener('submit', (e) => {
   e.preventDefault();
   if (e.target.id === 'pf') { const v = ($('#pass').value || '').trim(); if (v) savePasscode(v); return; }
   if (e.target.id === 'tf') { const v = ($('#tans').value || '').trim(); if (v && talk) addMine(v); return; }
+  if (e.target.id === 'af') { const v = ($('#aans').value || '').trim(); if (v && play && !play.done) playAnswer(v); return; }
   if (!sess || sess.end) return;
   const i = $('#ans');
   if (!i || !i.value.trim()) return;

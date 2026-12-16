@@ -9,9 +9,9 @@ Everything below is instructions for Claude. You don't need to change it.
 
 Please write a course file for the Autopilot language app, using the details above.
 
-How the app teaches: it follows the US Foreign Service Institute (FSI) method. Each unit has a short, realistic dialogue the learner memorises, then drills that recombine its patterns until they become automatic: substitution (swap a word into a sentence), transformation (make it negative, a question, plural, and so on) and translation from English. Keep sentences short, natural and useful for the stated purpose. Build each unit on the previous ones.
+How the app teaches: it follows the Speak Method's three steps. Learn: each unit has a short, realistic dialogue the learner memorises. Practice: drills in the style of the US Foreign Service Institute (FSI) recombine its patterns until they become automatic: substitution (swap a word into a sentence), transformation (make it negative, a question, plural, and so on) and translation from English. Apply: a short roleplay where another person speaks and the learner answers in their own words, guided by a goal in English. Keep sentences short, natural and useful for the stated purpose. Build each unit on the previous ones.
 
-Write 8 units. Each unit has a dialogue of 6 to 8 lines and 2 to 4 drill groups of 3 to 6 items each. Use everyday, spoken language that a native speaker would really say, in the variety most useful for the stated purpose.
+Write 8 units. Each unit has a dialogue of 6 to 8 lines, 2 to 4 drill groups of 3 to 6 items each, and a roleplay of 4 or 5 turns. Use everyday, spoken language that a native speaker would really say, in the variety most useful for the stated purpose.
 
 Write all English (translations, instructions and notes) in natural, modern, casual American English: use contractions (I'm, it's, don't), everyday phrasing ("No problem", not "You are welcome"; "I'd like...", not "I want..." when ordering) and American terms and spelling (check, round trip, soccer, restroom, color). Use "you guys" for informal plural "you".
 
@@ -77,7 +77,24 @@ The JSON format:
           "instruction": "Say it in Japanese.",
           "items": [ { "en": "English sentence", "answers": ["translation", "another correct translation"], "answerRom": "..." } ]
         }
-      ]
+      ],
+      "roleplay": {
+        "scene": "One English sentence setting the scene, for example: You walk up to the counter of a café.",
+        "partner": "Name or role of the other person",
+        "turns": [
+          {
+            "say": "What the other person says, in the language",
+            "rom": "its romanization (non-Latin scripts only)",
+            "en": "its English meaning",
+            "task": "What the learner should say, as a goal in English, for example: Order a coffee with milk.",
+            "answers": ["A natural way to say it", "another natural way"],
+            "answerRom": "romanization of the first answer (non-Latin scripts only)",
+            "need": [["key phrase"], ["one of these", "or this"]],
+            "free": false                     // true when the answer is personal (a name, a hometown, a job), so the app doesn't suggest the example answer as "also natural"
+          }
+        ],
+        "close": { "say": "Optional last line from the other person", "rom": "...", "en": "..." }
+      }
     }
   ]
 }
@@ -91,5 +108,6 @@ Rules:
     { "id": "male", "label": "Male", "replace": { "{p}": "..." }, "romReplace": { "{p}": "..." } },
     { "id": "female", "label": "Female", "replace": { "{p}": "..." }, "romReplace": { "{p}": "..." } } ] }
   Only use tokens in lines the learner says, not in lines other characters say.
+- Roleplays: use only words and patterns taught in this unit or earlier ones, both in what the other person says and in what the learner needs to say. "need" decides whether a free answer counts: a list of groups, and the answer must contain one phrase from every group, so keep each phrase short (one to three words, the core of the task) and list common alternatives. Leave out polite particles and words speech recognition might drop. Write numbers in words, not digits.
 - Do not invent facts about places, prices or laws. Keep cultural notes general and accurate.
 - After the JSON, list any sentences you are less than fully sure a native speaker would say, so they can be checked.

@@ -283,7 +283,91 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You meet Nok at a friend's dinner in Bangkok.",
+    "partner": "Nok",
+    "turns": [
+     {
+      "say": "สวัสดีค่ะ",
+      "en": "Hello.",
+      "task": "Greet her back.",
+      "answers": [
+       "สวัสดี{p}"
+      ],
+      "need": [
+       [
+        "สวัสดี"
+       ]
+      ],
+      "rom": "sà-wàt-dee khâ",
+      "answerRom": "sà-wàt-dee {p}"
+     },
+     {
+      "say": "สบายดีไหมคะ",
+      "en": "How are you?",
+      "task": "Say you're well, thank you.",
+      "answers": [
+       "สบายดี{p} ขอบคุณ{p}"
+      ],
+      "need": [
+       [
+        "สบายดี"
+       ]
+      ],
+      "rom": "sà-baai dee mǎi khá",
+      "answerRom": "sà-baai dee {p}. khàwp-khun {p}"
+     },
+     {
+      "say": "คุณชื่ออะไรคะ",
+      "en": "What's your name?",
+      "task": "Tell her your name.",
+      "answers": [
+       "{I}ชื่อแซม{p}"
+      ],
+      "need": [
+       [
+        "ชื่อ"
+       ]
+      ],
+      "rom": "khun chûue à-rai khá",
+      "answerRom": "{I} chûue Saem {p}",
+      "free": true
+     },
+     {
+      "say": "ยินดีที่ได้รู้จักค่ะ",
+      "en": "Nice to meet you.",
+      "task": "Thank her.",
+      "answers": [
+       "ขอบคุณ{p}"
+      ],
+      "need": [
+       [
+        "ขอบคุณ"
+       ]
+      ],
+      "rom": "yin-dee thîi dâai rúu-jàk khâ",
+      "answerRom": "khàwp-khun {p}"
+     },
+     {
+      "say": "แล้วเจอกันนะคะ",
+      "en": "See you around.",
+      "task": "Say goodbye.",
+      "answers": [
+       "ลาก่อน{p}"
+      ],
+      "need": [
+       [
+        "ลาก่อน",
+        "สวัสดี",
+        "บาย"
+       ]
+      ],
+      "rom": "láew jooe gan ná khá",
+      "answerRom": "laa-gàwn {p}"
+     }
+    ]
+   }
   },
   {
    "id": "u2",
@@ -490,7 +574,77 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You're at a market stall and want a souvenir.",
+    "partner": "Vendor",
+    "turns": [
+     {
+      "say": "สวัสดีค่ะ",
+      "en": "Hello.",
+      "task": "Point at something and ask how much it is.",
+      "answers": [
+       "อันนี้เท่าไหร่{q}"
+      ],
+      "need": [
+       [
+        "เท่าไหร่",
+        "เท่าไร"
+       ]
+      ],
+      "rom": "sà-wàt-dee khâ",
+      "answerRom": "an níi thâo-rài {q}"
+     },
+     {
+      "say": "สองร้อยบาทค่ะ",
+      "en": "200 baht.",
+      "task": "Say it's too expensive, and ask for a discount.",
+      "answers": [
+       "แพงไป{p} ลดได้ไหม{q}"
+      ],
+      "need": [
+       [
+        "แพง",
+        "ลด"
+       ]
+      ],
+      "rom": "sǎwng rói bàat khâ",
+      "answerRom": "phaeng bpai {p}. lót dâai mǎi {q}"
+     },
+     {
+      "say": "ร้อยห้าสิบบาทค่ะ",
+      "en": "150 baht.",
+      "task": "Offer 100 baht.",
+      "answers": [
+       "ร้อยบาทได้ไหม{q}"
+      ],
+      "need": [
+       [
+        "ร้อยบาท"
+       ]
+      ],
+      "rom": "rói hâa-sìp bàat khâ",
+      "answerRom": "rói bàat dâai mǎi {q}"
+     },
+     {
+      "say": "ร้อยยี่สิบบาทค่ะ",
+      "en": "120 baht.",
+      "task": "Say OK, you'll take it.",
+      "answers": [
+       "โอเค เอาอันนี้{p}"
+      ],
+      "need": [
+       [
+        "เอา",
+        "โอเค",
+        "ตกลง"
+       ]
+      ],
+      "rom": "rói yîi-sìp bàat khâ",
+      "answerRom": "oo-khee. ao an níi {p}"
+     }
+    ]
+   }
   },
   {
    "id": "u3",
@@ -705,7 +859,90 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You sit down at a street-food restaurant.",
+    "partner": "Waiter",
+    "turns": [
+     {
+      "say": "รับอะไรดีครับ",
+      "en": "What would you like?",
+      "task": "Order fried rice.",
+      "answers": [
+       "ขอข้าวผัด{p}"
+      ],
+      "need": [
+       [
+        "ข้าวผัด"
+       ]
+      ],
+      "rom": "ráp à-rai dee khráp",
+      "answerRom": "khǎw khâao-phàt {p}"
+     },
+     {
+      "say": "เผ็ดไหมครับ",
+      "en": "Spicy?",
+      "task": "Say not spicy.",
+      "answers": [
+       "ไม่เผ็ด{p}"
+      ],
+      "need": [
+       [
+        "ไม่เผ็ด"
+       ]
+      ],
+      "rom": "phèt mǎi khráp",
+      "answerRom": "mâi phèt {p}"
+     },
+     {
+      "say": "ดื่มอะไรครับ",
+      "en": "What would you like to drink?",
+      "task": "Order an iced coffee.",
+      "answers": [
+       "ขอกาแฟเย็น{p}"
+      ],
+      "need": [
+       [
+        "กาแฟ"
+       ]
+      ],
+      "rom": "dùuem à-rai khráp",
+      "answerRom": "khǎw gaa-fae yen {p}"
+     },
+     {
+      "say": "อร่อยไหมครับ",
+      "en": "Is it good?",
+      "task": "Say it's delicious.",
+      "answers": [
+       "อร่อยมาก{p}"
+      ],
+      "need": [
+       [
+        "อร่อย"
+       ]
+      ],
+      "rom": "à-ròi mǎi khráp",
+      "answerRom": "à-ròi mâak {p}"
+     },
+     {
+      "say": "รับอะไรเพิ่มไหมครับ",
+      "en": "Anything else?",
+      "task": "Ask for the check.",
+      "answers": [
+       "เช็คบิลด้วย{p}"
+      ],
+      "need": [
+       [
+        "เช็คบิล",
+        "เก็บเงิน",
+        "check bill"
+       ]
+      ],
+      "rom": "ráp à-rai phôem mǎi khráp",
+      "answerRom": "chék bin dûai {p}"
+     }
+    ]
+   }
   },
   {
    "id": "u4",
@@ -897,7 +1134,74 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You flag down a taxi.",
+    "partner": "Driver",
+    "turns": [
+     {
+      "say": "ไปไหนครับ",
+      "en": "Where to?",
+      "task": "Say you're going to the train station.",
+      "answers": [
+       "ไปสถานีรถไฟ{p}"
+      ],
+      "need": [
+       [
+        "สถานีรถไฟ"
+       ]
+      ],
+      "rom": "bpai nǎi khráp",
+      "answerRom": "bpai sà-thǎa-nii rót-fai {p}"
+     },
+     {
+      "say": "สามร้อยบาทครับ",
+      "en": "300 baht.",
+      "task": "Ask if he can use the meter.",
+      "answers": [
+       "ใช้มิเตอร์ได้ไหม{q}"
+      ],
+      "need": [
+       [
+        "มิเตอร์"
+       ]
+      ],
+      "rom": "sǎam rói bàat khráp",
+      "answerRom": "chái mí-dtôe dâai mǎi {q}"
+     },
+     {
+      "say": "ได้ครับ เลี้ยวซ้ายไหมครับ",
+      "en": "Sure. Turn left?",
+      "task": "Say no, turn right.",
+      "answers": [
+       "ไม่{p} เลี้ยวขวา{p}"
+      ],
+      "need": [
+       [
+        "เลี้ยวขวา",
+        "ขวา"
+       ]
+      ],
+      "rom": "dâai khráp. líao sáai mǎi khráp",
+      "answerRom": "mâi {p}. líao khwǎa {p}"
+     },
+     {
+      "say": "ถึงแล้วครับ",
+      "en": "We're here.",
+      "task": "Ask him to stop here.",
+      "answers": [
+       "จอดตรงนี้{p}"
+      ],
+      "need": [
+       [
+        "จอด"
+       ]
+      ],
+      "rom": "thǔeng láew khráp",
+      "answerRom": "jàwt dtrong níi {p}"
+     }
+    ]
+   }
   },
   {
    "id": "u5",
@@ -1070,7 +1374,74 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You're in a shopping mall and need the restroom.",
+    "partner": "Passer-by",
+    "turns": [
+     {
+      "say": "คะ",
+      "en": "Yes?",
+      "task": "Excuse yourself and ask where the restroom is.",
+      "answers": [
+       "ขอโทษ{p} ห้องน้ำอยู่ที่ไหน{q}"
+      ],
+      "need": [
+       [
+        "ห้องน้ำ"
+       ]
+      ],
+      "rom": "khá",
+      "answerRom": "khǎw-thôot {p}. hâwng-náam yùu thîi-nǎi {q}"
+     },
+     {
+      "say": "อยู่ข้างหลังค่ะ",
+      "en": "It's at the back.",
+      "task": "Ask if it's far.",
+      "answers": [
+       "ไกลไหม{q}"
+      ],
+      "need": [
+       [
+        "ไกล"
+       ]
+      ],
+      "rom": "yùu khâang-lǎng khâ",
+      "answerRom": "glai mǎi {q}"
+     },
+     {
+      "say": "ไม่ไกลค่ะ",
+      "en": "Not far.",
+      "task": "Ask if there's an ATM around here.",
+      "answers": [
+       "แถวนี้มีตู้เอทีเอ็มไหม{q}"
+      ],
+      "need": [
+       [
+        "เอทีเอ็ม",
+        "atm"
+       ]
+      ],
+      "rom": "mâi glai khâ",
+      "answerRom": "thǎew níi mii dtûu ee-thii-em mǎi {q}"
+     },
+     {
+      "say": "มีค่ะ อยู่ตรงข้ามเซเว่น",
+      "en": "Yes, opposite the 7-Eleven.",
+      "task": "Thank her very much.",
+      "answers": [
+       "ขอบคุณมาก{p}"
+      ],
+      "need": [
+       [
+        "ขอบคุณ"
+       ]
+      ],
+      "rom": "mii khâ. yùu dtrong-khâam se-wên",
+      "answerRom": "khàwp-khun mâak {p}"
+     }
+    ]
+   }
   },
   {
    "id": "u6",
@@ -1240,7 +1611,80 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You check in at your hotel.",
+    "partner": "Receptionist",
+    "turns": [
+     {
+      "say": "สวัสดีค่ะ จองไว้ไหมคะ",
+      "en": "Hello. Do you have a booking?",
+      "task": "Say yes, you've booked, and give your name.",
+      "answers": [
+       "จองไว้แล้ว{p} ชื่อแซม"
+      ],
+      "need": [
+       [
+        "จอง"
+       ]
+      ],
+      "rom": "sà-wàt-dee khâ. jawng wái mǎi khá",
+      "answerRom": "jawng wái láew {p}. chûue Saem"
+     },
+     {
+      "say": "ขอดูพาสปอร์ตหน่อยค่ะ",
+      "en": "May I see your passport?",
+      "task": "Hand it over: say here you are.",
+      "answers": [
+       "นี่{p}"
+      ],
+      "need": [
+       [
+        "นี่"
+       ]
+      ],
+      "rom": "khǎw duu pháat-sà-bpàwt nòi khâ",
+      "answerRom": "nîi {p}"
+     },
+     {
+      "say": "ขอบคุณค่ะ",
+      "en": "Thank you.",
+      "task": "Ask if there's wifi.",
+      "answers": [
+       "มีไวไฟไหม{q}"
+      ],
+      "need": [
+       [
+        "ไวไฟ",
+        "wifi",
+        "wi fi"
+       ]
+      ],
+      "rom": "khàwp-khun khâ",
+      "answerRom": "mii wai-fai mǎi {q}"
+     },
+     {
+      "say": "มีค่ะ รหัสอยู่ในห้อง",
+      "en": "Yes, the password is in the room.",
+      "task": "Ask what time breakfast is.",
+      "answers": [
+       "อาหารเช้ากี่โมง{q}"
+      ],
+      "need": [
+       [
+        "อาหารเช้า"
+       ]
+      ],
+      "rom": "mii khâ. rá-hàt yùu nai hâwng",
+      "answerRom": "aa-hǎan cháao gìi moong {q}"
+     }
+    ],
+    "close": {
+     "say": "เจ็ดโมงถึงสิบโมงค่ะ",
+     "en": "From seven to ten.",
+     "rom": "jèt moong thǔeng sìp moong khâ"
+    }
+   }
   },
   {
    "id": "u7",
@@ -1421,7 +1865,76 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "Nok chats with you at a café.",
+    "partner": "Nok",
+    "turns": [
+     {
+      "say": "มาจากไหนคะ",
+      "en": "Where are you from?",
+      "task": "Say where you're from.",
+      "answers": [
+       "มาจากอเมริกา{p}"
+      ],
+      "need": [
+       [
+        "มาจาก",
+        "จาก"
+       ]
+      ],
+      "rom": "maa jàak nǎi khá",
+      "answerRom": "maa jàak à-mee-rí-gaa {p}",
+      "free": true
+     },
+     {
+      "say": "มาเที่ยวกี่วันคะ",
+      "en": "How many days are you here for?",
+      "task": "Say how many days you're here for.",
+      "answers": [
+       "สิบวัน{p}"
+      ],
+      "need": [
+       [
+        "วัน"
+       ]
+      ],
+      "rom": "maa thîao gìi wan khá",
+      "answerRom": "sìp wan {p}",
+      "free": true
+     },
+     {
+      "say": "ชอบเมืองไทยไหมคะ",
+      "en": "Do you like Thailand?",
+      "task": "Say you like it a lot; the food is delicious.",
+      "answers": [
+       "ชอบมาก{p} อาหารอร่อย"
+      ],
+      "need": [
+       [
+        "ชอบ"
+       ]
+      ],
+      "rom": "châwp mueang thai mǎi khá",
+      "answerRom": "châwp mâak {p}. aa-hǎan à-ròi"
+     },
+     {
+      "say": "พูดไทยเก่งนะคะ",
+      "en": "You speak Thai well!",
+      "task": "Say just a little.",
+      "answers": [
+       "นิดหน่อย{p}"
+      ],
+      "need": [
+       [
+        "นิดหน่อย"
+       ]
+      ],
+      "rom": "phûut thai gèng ná khá",
+      "answerRom": "nít-nòi {p}"
+     }
+    ]
+   }
   },
   {
    "id": "u8",
@@ -1559,7 +2072,73 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You walk into a pharmacy feeling unwell.",
+    "partner": "Pharmacist",
+    "turns": [
+     {
+      "say": "สวัสดีค่ะ",
+      "en": "Hello.",
+      "task": "Say you're not feeling well.",
+      "answers": [
+       "ไม่สบาย{p}"
+      ],
+      "need": [
+       [
+        "ไม่สบาย"
+       ]
+      ],
+      "rom": "sà-wàt-dee khâ",
+      "answerRom": "mâi sà-baai {p}"
+     },
+     {
+      "say": "เป็นอะไรคะ",
+      "en": "What's wrong?",
+      "task": "Say you have a stomach ache.",
+      "answers": [
+       "ปวดท้อง{p}"
+      ],
+      "need": [
+       [
+        "ปวดท้อง"
+       ]
+      ],
+      "rom": "bpen à-rai khá",
+      "answerRom": "bpùat tháwng {p}"
+     },
+     {
+      "say": "ทานยานี้วันละสามครั้งนะคะ",
+      "en": "Take this medicine three times a day.",
+      "task": "Ask if it's after meals.",
+      "answers": [
+       "หลังอาหารไหม{q}"
+      ],
+      "need": [
+       [
+        "หลังอาหาร"
+       ]
+      ],
+      "rom": "thaan yaa níi wan lá sǎam khráng ná khá",
+      "answerRom": "lǎng aa-hǎan mǎi {q}"
+     },
+     {
+      "say": "ใช่ค่ะ หลังอาหาร",
+      "en": "Yes, after meals.",
+      "task": "Thank her.",
+      "answers": [
+       "ขอบคุณ{p}"
+      ],
+      "need": [
+       [
+        "ขอบคุณ"
+       ]
+      ],
+      "rom": "châi khâ. lǎng aa-hǎan",
+      "answerRom": "khàwp-khun {p}"
+     }
+    ]
+   }
   }
  ]
 }

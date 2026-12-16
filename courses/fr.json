@@ -201,7 +201,97 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You meet Camille at a friend's party in Paris.",
+    "partner": "Camille",
+    "turns": [
+     {
+      "say": "Salut ! Bonsoir.",
+      "en": "Hi! Good evening.",
+      "task": "Greet her back.",
+      "answers": [
+       "Bonsoir !",
+       "Salut, bonsoir."
+      ],
+      "need": [
+       [
+        "bonjour",
+        "bonsoir",
+        "salut"
+       ]
+      ]
+     },
+     {
+      "say": "Ça va ?",
+      "en": "How are you?",
+      "task": "Say you're well, and ask how she is.",
+      "answers": [
+       "Ça va bien, merci. Et toi ?"
+      ],
+      "need": [
+       [
+        "bien",
+        "ça va"
+       ],
+       [
+        "et toi",
+        "et vous"
+       ]
+      ]
+     },
+     {
+      "say": "Ça va bien. Comment tu t'appelles ?",
+      "en": "I'm well. What's your name?",
+      "task": "Tell her your name.",
+      "answers": [
+       "Je m'appelle Léo."
+      ],
+      "need": [
+       [
+        "je m'appelle",
+        "je suis",
+        "moi c'est"
+       ]
+      ],
+      "free": true
+     },
+     {
+      "say": "Je m'appelle Camille. Enchantée.",
+      "en": "I'm Camille. Nice to meet you.",
+      "task": "Say you're pleased to meet her too.",
+      "answers": [
+       "Enchanté."
+      ],
+      "need": [
+       [
+        "enchanté",
+        "enchantée",
+        "ravi",
+        "ravie"
+       ]
+      ]
+     },
+     {
+      "say": "Bon, à plus tard !",
+      "en": "Well, see you later!",
+      "task": "Say goodbye.",
+      "answers": [
+       "Salut, à plus tard."
+      ],
+      "need": [
+       [
+        "au revoir",
+        "à plus",
+        "salut",
+        "à bientôt",
+        "à demain",
+        "bonne soirée"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "u2",
@@ -399,7 +489,75 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "Camille chats with you at a language exchange.",
+    "partner": "Camille",
+    "turns": [
+     {
+      "say": "Tu viens d'où ?",
+      "en": "Where are you from?",
+      "task": "Say where you're from.",
+      "answers": [
+       "Je suis de Chicago."
+      ],
+      "need": [
+       [
+        "je suis de",
+        "je viens de",
+        "je suis d'",
+        "je viens d'"
+       ]
+      ],
+      "free": true
+     },
+     {
+      "say": "Tu es étudiant ?",
+      "en": "Are you a student?",
+      "task": "Say no, you're not a student.",
+      "answers": [
+       "Non, je ne suis pas étudiant."
+      ],
+      "need": [
+       [
+        "pas étudiant",
+        "pas étudiante"
+       ]
+      ]
+     },
+     {
+      "say": "Et tes amis ? Ils sont d'ici ?",
+      "en": "And your friends? Are they from here?",
+      "task": "Say no, they're from London.",
+      "answers": [
+       "Non, ils sont de Londres."
+      ],
+      "need": [
+       [
+        "londres"
+       ]
+      ]
+     },
+     {
+      "say": "Vous êtes touristes ?",
+      "en": "Are you guys tourists?",
+      "task": "Say yes, you guys are tourists.",
+      "answers": [
+       "Oui, nous sommes touristes."
+      ],
+      "need": [
+       [
+        "sommes touristes",
+        "on est touristes"
+       ]
+      ]
+     }
+    ],
+    "close": {
+     "say": "Bienvenue à Paris !",
+     "en": "Welcome to Paris!"
+    }
+   }
   },
   {
    "id": "u3",
@@ -608,7 +766,78 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You sit down at a Paris café with a friend.",
+    "partner": "Serveur",
+    "turns": [
+     {
+      "say": "Bonjour, qu'est-ce que je vous sers ?",
+      "en": "Hello, what can I get you?",
+      "task": "Order a coffee with milk (a café crème).",
+      "answers": [
+       "Un café crème, s'il vous plaît."
+      ],
+      "need": [
+       [
+        "crème"
+       ]
+      ]
+     },
+     {
+      "say": "Et avec ceci ?",
+      "en": "Anything else?",
+      "task": "Ask for a croissant too.",
+      "answers": [
+       "Un croissant, s'il vous plaît."
+      ],
+      "need": [
+       [
+        "croissant"
+       ]
+      ]
+     },
+     {
+      "say": "Très bien. Et pour votre ami ?",
+      "en": "Very good. And for your friend?",
+      "task": "Order a beer for him.",
+      "answers": [
+       "Une bière, s'il vous plaît."
+      ],
+      "need": [
+       [
+        "bière"
+       ]
+      ]
+     },
+     {
+      "say": "Voilà.",
+      "en": "Here you go.",
+      "task": "Ask how much you owe.",
+      "answers": [
+       "Je vous dois combien ?"
+      ],
+      "need": [
+       [
+        "combien"
+       ]
+      ]
+     },
+     {
+      "say": "Ça fait six euros.",
+      "en": "That's six euros.",
+      "task": "Hand over the money and say thanks.",
+      "answers": [
+       "Voilà. Merci."
+      ],
+      "need": [
+       [
+        "merci"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "u4",
@@ -810,7 +1039,72 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You're lost in the Marais and stop a woman in the street.",
+    "partner": "Passante",
+    "turns": [
+     {
+      "say": "Oui ?",
+      "en": "Yes?",
+      "task": "Excuse yourself and ask where the station is.",
+      "answers": [
+       "Excusez-moi, où est la gare ?"
+      ],
+      "need": [
+       [
+        "où"
+       ],
+       [
+        "gare"
+       ]
+      ]
+     },
+     {
+      "say": "Tout droit, puis à gauche.",
+      "en": "Straight ahead, then left.",
+      "task": "Ask if it's far from here.",
+      "answers": [
+       "C'est loin d'ici ?"
+      ],
+      "need": [
+       [
+        "loin"
+       ]
+      ]
+     },
+     {
+      "say": "Non, c'est à cinq minutes à pied.",
+      "en": "No, it's five minutes on foot.",
+      "task": "Ask if there's a pharmacy near here.",
+      "answers": [
+       "Il y a une pharmacie près d'ici ?"
+      ],
+      "need": [
+       [
+        "pharmacie"
+       ]
+      ]
+     },
+     {
+      "say": "Oui, à côté de la banque.",
+      "en": "Yes, next to the bank.",
+      "task": "Thank her.",
+      "answers": [
+       "Merci beaucoup."
+      ],
+      "need": [
+       [
+        "merci"
+       ]
+      ]
+     }
+    ],
+    "close": {
+     "say": "De rien.",
+     "en": "You're welcome."
+    }
+   }
   },
   {
    "id": "u5",
@@ -1021,7 +1315,82 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You and a friend arrive at a bistro for dinner.",
+    "partner": "Serveur",
+    "turns": [
+     {
+      "say": "Bonsoir. Vous êtes combien ?",
+      "en": "Good evening. How many of you are there?",
+      "task": "Say there are two of you and ask for a table.",
+      "answers": [
+       "Nous sommes deux. Vous avez une table ?"
+      ],
+      "need": [
+       [
+        "deux"
+       ],
+       [
+        "table"
+       ]
+      ]
+     },
+     {
+      "say": "Voici la carte. En entrée ?",
+      "en": "Here's the menu. For a starter?",
+      "task": "Order the salad as a starter.",
+      "answers": [
+       "En entrée la salade."
+      ],
+      "need": [
+       [
+        "salade"
+       ]
+      ]
+     },
+     {
+      "say": "Et en plat ?",
+      "en": "And for the main course?",
+      "task": "Order the fish.",
+      "answers": [
+       "En plat le poisson."
+      ],
+      "need": [
+       [
+        "poisson"
+       ]
+      ]
+     },
+     {
+      "say": "Et comme boisson ?",
+      "en": "And to drink?",
+      "task": "Ask for a pitcher of tap water.",
+      "answers": [
+       "Une carafe d'eau, s'il vous plaît."
+      ],
+      "need": [
+       [
+        "carafe",
+        "eau"
+       ]
+      ]
+     },
+     {
+      "say": "Autre chose ?",
+      "en": "Anything else?",
+      "task": "Say no thanks, and ask for the check.",
+      "answers": [
+       "Non, merci. L'addition, s'il vous plaît."
+      ],
+      "need": [
+       [
+        "addition"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "u6",
@@ -1232,7 +1601,73 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You're at the ticket counter at the Gare de Lyon.",
+    "partner": "Agent",
+    "turns": [
+     {
+      "say": "Bonjour.",
+      "en": "Hello.",
+      "task": "Ask for a ticket to Lyon.",
+      "answers": [
+       "Un billet pour Lyon, s'il vous plaît."
+      ],
+      "need": [
+       [
+        "billet"
+       ],
+       [
+        "lyon"
+       ]
+      ]
+     },
+     {
+      "say": "Aller simple ou aller-retour ?",
+      "en": "One way or round trip?",
+      "task": "Say round trip, please.",
+      "answers": [
+       "Aller-retour, s'il vous plaît."
+      ],
+      "need": [
+       [
+        "aller retour"
+       ]
+      ]
+     },
+     {
+      "say": "Ça fait quatre-vingts euros.",
+      "en": "That's eighty euros.",
+      "task": "Ask what time the train leaves.",
+      "answers": [
+       "Le train part à quelle heure ?"
+      ],
+      "need": [
+       [
+        "quelle heure"
+       ]
+      ]
+     },
+     {
+      "say": "À dix heures et demie.",
+      "en": "At half past ten.",
+      "task": "Ask which platform.",
+      "answers": [
+       "De quelle voie ?"
+      ],
+      "need": [
+       [
+        "voie",
+        "quai"
+       ]
+      ]
+     }
+    ],
+    "close": {
+     "say": "Voie cinq. Bon voyage.",
+     "en": "Platform five. Have a good trip."
+    }
+   }
   },
   {
    "id": "u7",
@@ -1428,7 +1863,86 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You walk into a clothes shop.",
+    "partner": "Vendeuse",
+    "turns": [
+     {
+      "say": "Bonjour, je peux vous aider ?",
+      "en": "Hello, can I help you?",
+      "task": "Say you're looking for a jacket.",
+      "answers": [
+       "Oui, je cherche une veste."
+      ],
+      "need": [
+       [
+        "veste"
+       ]
+      ]
+     },
+     {
+      "say": "Quelle taille ?",
+      "en": "What size?",
+      "task": "Say medium, and ask if they have it in black.",
+      "answers": [
+       "Taille M. Vous l'avez en noir ?"
+      ],
+      "need": [
+       [
+        "m",
+        "moyenne",
+        "médium"
+       ],
+       [
+        "noir",
+        "noire"
+       ]
+      ]
+     },
+     {
+      "say": "Oui, celle-ci est noire.",
+      "en": "Yes, this one is black.",
+      "task": "Ask how much it is.",
+      "answers": [
+       "C'est combien ?"
+      ],
+      "need": [
+       [
+        "combien"
+       ]
+      ]
+     },
+     {
+      "say": "Quarante euros.",
+      "en": "Forty euros.",
+      "task": "Say you'll take it.",
+      "answers": [
+       "Parfait, je la prends."
+      ],
+      "need": [
+       [
+        "je la prends",
+        "je le prends",
+        "je prends"
+       ]
+      ]
+     },
+     {
+      "say": "Vous payez comment ?",
+      "en": "How are you paying?",
+      "task": "Ask if you can pay by card.",
+      "answers": [
+       "Je peux payer par carte ?"
+      ],
+      "need": [
+       [
+        "carte"
+       ]
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "u8",
@@ -1639,7 +2153,73 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "You're having a drink with Camille after work.",
+    "partner": "Camille",
+    "turns": [
+     {
+      "say": "Tu aimes Paris ?",
+      "en": "Do you like Paris?",
+      "task": "Say yes, you like it a lot.",
+      "answers": [
+       "Oui, j'aime beaucoup."
+      ],
+      "need": [
+       [
+        "j'aime",
+        "j'adore",
+        "oui"
+       ]
+      ]
+     },
+     {
+      "say": "Et la cuisine ?",
+      "en": "And the food?",
+      "task": "Say you love it, especially the croissants.",
+      "answers": [
+       "J'adore. J'aime beaucoup les croissants."
+      ],
+      "need": [
+       [
+        "croissants",
+        "croissant"
+       ]
+      ]
+     },
+     {
+      "say": "Tu fais quoi ce week-end ?",
+      "en": "What are you doing this weekend?",
+      "task": "Say you're going to a museum with some friends.",
+      "answers": [
+       "Je vais au musée avec des amis."
+      ],
+      "need": [
+       [
+        "musée"
+       ]
+      ]
+     },
+     {
+      "say": "Tu parles français au travail ?",
+      "en": "Do you speak French at work?",
+      "task": "Say a little; you almost always speak English.",
+      "answers": [
+       "Un peu. Je parle presque toujours anglais."
+      ],
+      "need": [
+       [
+        "un peu",
+        "anglais"
+       ]
+      ]
+     }
+    ],
+    "close": {
+     "say": "Mais tu parles très bien !",
+     "en": "But you speak very well!"
+    }
+   }
   },
   {
    "id": "u9",
@@ -1843,7 +2423,72 @@
       }
      ]
     }
-   ]
+   ],
+   "roleplay": {
+    "scene": "Camille introduces you to a friend, who asks about your job.",
+    "partner": "Julie",
+    "turns": [
+     {
+      "say": "Qu'est-ce que tu fais dans la vie ?",
+      "en": "What do you do?",
+      "task": "Say what you do for work.",
+      "answers": [
+       "Je suis ingénieur."
+      ],
+      "need": [
+       [
+        "je suis",
+        "je travaille"
+       ]
+      ],
+      "free": true
+     },
+     {
+      "say": "Tu travailles au bureau ?",
+      "en": "Do you work in the office?",
+      "task": "Say you work from home on Fridays.",
+      "answers": [
+       "Non, le vendredi, je travaille de chez moi."
+      ],
+      "need": [
+       [
+        "chez moi",
+        "maison"
+       ]
+      ]
+     },
+     {
+      "say": "Tu commences à quelle heure ?",
+      "en": "What time do you start?",
+      "task": "Say you start at nine.",
+      "answers": [
+       "Je commence à neuf heures."
+      ],
+      "need": [
+       [
+        "neuf"
+       ]
+      ]
+     },
+     {
+      "say": "Tu aimes ton travail ?",
+      "en": "Do you like your job?",
+      "task": "Say yes, but you have a lot of meetings.",
+      "answers": [
+       "Oui, mais j'ai beaucoup de réunions."
+      ],
+      "need": [
+       [
+        "réunions"
+       ]
+      ]
+     }
+    ],
+    "close": {
+     "say": "Comme tout le monde !",
+     "en": "Like everyone!"
+    }
+   }
   }
  ]
 }
